@@ -4,10 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
+<script>
+if (!location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+  window.addEventListener('pageshow', () => {
+    requestAnimationFrame(() => {
+      if (!location.hash) window.scrollTo({top: 0, behavior: 'instant'});
+    });
+  }, {once: true});
+}
+</script>
 <title>Детекція транспорту з дрона · Звіт про експеримент</title>
 <meta name="description" content="Детектор на 474 131 параметр. Контрольні кадри, точність за відстанню та перевірка результатів на CPU.">
-<link rel="icon" href="site/mark.svg">
-<link rel="stylesheet" href="site/style.css">
+<link rel="icon" href="site/mark.svg?v=ddc8cc2">
+<link rel="stylesheet" href="site/style.css?v=ddc8cc2">
 <script defer src="site/evidence.js"></script>
 <script defer src="site/view.js"></script>
 </head>
@@ -18,14 +27,14 @@
 <symbol id="play" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z" fill="currentColor"/></symbol>
 <symbol id="prev" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
 <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
-<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+<symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
 </defs></svg>
-<header><div class="wrap bar">
-<a class="brand" href="#top"><img src="site/mark.svg" width="32" height="32" alt="">Aerial <span>CV</span></a>
+<header id="top"><div class="wrap bar">
+<a class="brand" href="#top"><img src="site/mark.svg?v=ddc8cc2" width="32" height="32" alt="">Aerial <span>CV</span></a>
 <nav><a href="#results">Результати</a><a href="#method">Дослідження</a><a href="#verify">Відтворення</a></nav>
 <a href="https://github.com/GirBP/aerial-vehicle-detection" class="git">GitHub <svg><use href="#out"/></svg></a>
 </div></header>
-<main id="top">
+<main>
 <section class="wrap hero">
 <div class="intro">
 <p class="tag"><i></i> Комп’ютерний зір <span>/</span> ML Engineer</p>
@@ -86,7 +95,7 @@
 <div><p class="tag">03 / Відтворення</p><h2>Перевірити числа</h2><p>Завантажте репозиторій, розпакуйте його й відкрийте термінал у корені. Зі встановленим <a href="https://docs.astral.sh/uv/">uv</a> вистачить однієї команди. Під час першого запуску uv завантажить залежності.</p>
 <div class="actions"><a class="btn" href="https://github.com/GirBP/aerial-vehicle-detection/archive/refs/heads/main.zip"><svg><use href="#down"/></svg>Завантажити ZIP</a><a data-doc="docs/running.md" class="textlink">Інструкція ↗</a></div>
 </div>
-<div><div class="terminal"><div><span>Термінал · CPU</span><button id="copy"><svg><use href="#copy"/></svg><span>Копіювати</span></button></div><code id="cmd">uv run --python 3.11 tests/test_replay.py</code></div>
+<div><div class="terminal"><div><span>Термінал · CPU</span><button id="copy"><svg><use href="#copy-icon"/></svg><span>Копіювати</span></button></div><code id="cmd">uv run --python 3.11 tests/test_replay.py</code></div>
 <p>Скрипт перераховує вибір на A–D, детекцію чотирьох моделей і час основної моделі зі збережених прогнозів. Перевіряє ваги за SHA-256 і звіряє таблицю з README.</p>
 <p class="caption">Повторне навчання та нові прогнози сюди не входять. Для повного запуску Colab потрібні окремі пакети. Для трьох додаткових моделей немає всіх покадрових прогнозів для перевірки часу.</p></div>
 </section>
