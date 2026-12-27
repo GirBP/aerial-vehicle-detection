@@ -8,7 +8,6 @@ from avd import control, draw, tracks
 from avd.common import EVAL_CLIPS, FRAMES, RESULTS, ROOT, VIDEOS, load_json, sha256
 from avd.detector import predict_frame
 from avd.distance import bands_of, view_of
-from render_demo import write_video
 
 
 def render(model, decision, clip, device, source, dest):
@@ -40,7 +39,7 @@ def render(model, decision, clip, device, source, dest):
 
     tmp = dest.with_suffix(".part.mp4")
     try:
-        if write_video(frames(), tmp, fps) != len(indices):
+        if draw.write_video(frames(), tmp, fps) != len(indices):
             raise ValueError(f"Incomplete demo for {clip}")
         tmp.replace(dest)
     finally:

@@ -6,7 +6,6 @@
   --sheet F   : with --stills 4 also the second and the third of them in one picture for the README
 """
 import argparse
-import subprocess
 from pathlib import Path
 
 import cv2
@@ -15,7 +14,7 @@ from avd.common import BAND_NAMES, EVAL_CLIPS, FRAMES, LABELS, RESULTS, VIDEOS, 
 from avd.control import NotReady, load_decision, load_detector, measured_names, preflight
 from avd.detector import predict_frame
 from avd.distance import bands_of, view_of
-from avd.draw import BAND_COLOURS, GREY, LEGEND_H, add_legend, draw_boxes, frame_number, in_a_row, pick_evenly, side_by_side, video_size
+from avd.draw import BAND_COLOURS, GREY, LEGEND_H, add_legend, draw_boxes, frame_number, in_a_row, pick_evenly, side_by_side, video_size, write_video
 from avd.images import read_image
 from avd.tiles import to_working_size
 
@@ -42,27 +41,6 @@ def sampled_frames(path, fps: float, seconds: float):
             yield target / native, img
     finally:
         cap.release()
-
-
-def write_video(frames, path, fps: float) -> int:
-    """Pipe BGR frames of one even size to ffmpeg; returns how many were written."""
-    frames = iter(frames)
-    first = next(frames, None)
-    if first is None:
-        raise SystemExit("no frames to write")
-    h, w = first.shape[:2]
-    path.parent.mkdir(parents=True, exist_ok=True)
-    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-",
-           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23", "-movflags", "+faststart", str(path)]
-    n = 1
-    with subprocess.Popen(cmd, stdin=subprocess.PIPE) as p:
-        p.stdin.write(first.tobytes())
-        for img in frames:
-            p.stdin.write(img.tobytes())
-            n += 1
-    if p.returncode:
-        raise subprocess.CalledProcessError(p.returncode, cmd)
-    return n
 
 
 def video_frames(model, clip: str, d, a):

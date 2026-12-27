@@ -5,6 +5,8 @@ all text goes to a strip added below the picture. Colours are BGR from the Okabe
 """
 from __future__ import annotations
 
+import subprocess
+
 import cv2
 import numpy as np
 
@@ -105,3 +107,24 @@ def frame_number(t: float, fps: float, n: int) -> int:
     The fps filter of ffmpeg rounds to the nearest output slot, so at 1 fps the file 0000k.jpg shows roughly second k - 0.5.
     """
     return min(int(t * fps) + 1, n)
+
+
+def write_video(frames, path, fps: float) -> int:
+    """Pipe BGR frames of one even size to ffmpeg; returns how many were written."""
+    frames = iter(frames)
+    first = next(frames, None)
+    if first is None:
+        raise SystemExit("no frames to write")
+    h, w = first.shape[:2]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-",
+           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23", "-movflags", "+faststart", str(path)]
+    n = 1
+    with subprocess.Popen(cmd, stdin=subprocess.PIPE) as p:
+        p.stdin.write(first.tobytes())
+        for img in frames:
+            p.stdin.write(img.tobytes())
+            n += 1
+    if p.returncode:
+        raise subprocess.CalledProcessError(p.returncode, cmd)
+    return n
