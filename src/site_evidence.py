@@ -4,16 +4,15 @@ import math
 
 import numpy as np
 
-import evaluate
-from avd.common import BAND_NAMES, EVAL_CLIPS, RESULTS, ROOT, load_json, sha256
-from avd.distance import bands_of
-from avd.metrics import match
+from avd.common import BAND_NAMES, EVAL_CLIPS, LABELS, RESULTS, ROOT, load_json, sha256
+from avd.distance import bands_of, view_of
+from avd.metrics import evaluate, match
 
 SITE = ROOT / "site"
 FINAL = RESULTS / "final"
 
 
-def overlay(clip, name, frame, conf):
+def overlay(name, frame, conf):
     gt = np.array(frame["gt"], dtype=float).reshape(-1, 4)
     pred = np.array(frame["pred"], dtype=float).reshape(-1, 5)
     pred = pred[pred[:, 4] >= conf]
@@ -24,7 +23,7 @@ def overlay(clip, name, frame, conf):
     false = [box[:4] for box, i, b in zip(pred, ids, pb, strict=True) if i < 0 and b is not None]
     missed = [box for i, box in enumerate(gt) if i not in ids and gb[i] is not None]
     ref = [box for i, box in enumerate(gt) if gb[i] is not None]
-    counts = evaluate.measure({clip: [frame]}, conf)["all"]
+    counts = evaluate([frame], 1.0, conf)
     for k, group in (("tp", hits), ("fp", false), ("fn", missed)):
         if len(group) != sum(counts[b][k] for b in BAND_NAMES):
             raise ValueError((name, k))
@@ -35,14 +34,17 @@ def build():
     d = load_json(FINAL / "decision.json")
     frames = {}
     for c in EVAL_CLIPS:
+        labels = load_json(LABELS / f"{c}.json")
         predictions = load_json(FINAL / "predictions" / f"{c}.json")["frames"]
         frames[c] = []
         for name in load_json(FINAL / "demo" / f"{c}_stills.json")["frames"]:
             path = f"{c}_{name}"
             if sha256(SITE / "frames" / path) != d["frozen"][f"data/frames/{c}/{name}"]:
                 raise ValueError(path)
-            frame = evaluate.frames_of(c, {name: predictions[name]})[0]
-            frames[c].append(dict(path=path, number=int(name[:-4]), **overlay(c, name, frame, d["conf"])))
+            scale = predictions[name]["scale"]
+            gt = [[x * scale for x in box[:4]] for box in labels[name]]
+            frame = dict(gt=gt, pred=predictions[name]["pred"], view=view_of(c, name, scale))
+            frames[c].append(dict(path=path, number=int(name[:-4]), **overlay(name, frame, d["conf"])))
     rows = load_json(RESULTS / "comparisons/comparison.json")
     for row in rows:
         folder = FINAL if row["model"] == "kd" else RESULTS / "comparisons" / row["model"]

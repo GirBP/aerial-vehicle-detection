@@ -4,10 +4,14 @@
 # ///
 """Recompute the recorded experiment from saved predictions, without loading weights or training."""
 import math
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 
 import evaluate as ev
 import evaluate_ttfd as tm
+import site_evidence
 from avd import control, selection
 from avd.common import EVAL_CLIPS, GOLDEN, RESULTS, ROOT, TRAIN_CLIPS, load_json, sha256
 from final_table import table
@@ -77,7 +81,7 @@ def forecasts(folder, kind, decision):
     return data
 
 
-def verify():
+def test_replay():
     winner, conf = validation()
     protocol = load_json(RESULTS / "protocol.json")
     require(winner == protocol["primary"] and conf == protocol["candidates"][winner]["conf"], "primary")
@@ -105,8 +109,10 @@ def verify():
         text = table(metrics, times)
         require(text == (folder / "table.md").read_text(encoding="utf-8") and text in (ROOT / "README.md").read_text(encoding="utf-8"), "README")
         print(text)
+    generated = site_evidence.build()
+    require(generated == (ROOT / "site/evidence.js").read_text(encoding="utf-8"), "interactive report")
     print("OK: 24 folds, 4 detectors, primary TTFD and README. No model inference or training.")
 
 
 if __name__ == "__main__":
-    verify()
+    test_replay()

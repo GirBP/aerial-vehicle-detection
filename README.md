@@ -4,7 +4,7 @@
 
 [Інтерактивний звіт](https://girbp.github.io/aerial-vehicle-detection/) · [Перерахунок](docs/running.md) · [Ваги](weights/vehicle_wide.pt) · [Кадри з еталоном і прогнозами](results/final/demo/) · [Відео](results/final/demo/eval.mp4) · [Журнал](docs/experiments.md) · [Код дослідів](experiments/README.md) · [Докази за ТЗ](docs/evidence.md)
 
-**Перевірка на CPU** · `uv run --python 3.11 src/verify_results.py`
+**Перевірка на CPU** · `uv run --python 3.11 tests/test_replay.py`
 
 ## Data
 

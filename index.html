@@ -86,7 +86,7 @@
 <div><p class="tag">03 / Відтворення</p><h2>Перевірити числа</h2><p>Завантажте репозиторій, розпакуйте його й відкрийте термінал у корені. Зі встановленим <a href="https://docs.astral.sh/uv/">uv</a> вистачить однієї команди. Під час першого запуску uv завантажить залежності.</p>
 <div class="actions"><a class="btn" href="https://github.com/GirBP/aerial-vehicle-detection/archive/refs/heads/main.zip"><svg><use href="#down"/></svg>Завантажити ZIP</a><a data-doc="docs/running.md" class="textlink">Інструкція ↗</a></div>
 </div>
-<div><div class="terminal"><div><span>Термінал · CPU</span><button id="copy"><svg><use href="#copy"/></svg><span>Копіювати</span></button></div><code id="cmd">uv run --python 3.11 src/verify_results.py</code></div>
+<div><div class="terminal"><div><span>Термінал · CPU</span><button id="copy"><svg><use href="#copy"/></svg><span>Копіювати</span></button></div><code id="cmd">uv run --python 3.11 tests/test_replay.py</code></div>
 <p>Скрипт перераховує вибір на A–D, детекцію чотирьох моделей і час основної моделі зі збережених прогнозів. Перевіряє ваги за SHA-256 і звіряє таблицю з README.</p>
 <p class="caption">Повторне навчання та нові прогнози сюди не входять. Для повного запуску Colab потрібні окремі пакети. Для трьох додаткових моделей немає всіх покадрових прогнозів для перевірки часу.</p></div>
 </section>
