@@ -12,9 +12,9 @@ if (!location.hash && 'scrollRestoration' in history) {
 <title>Детекція транспорту з дрона · Звіт про експеримент</title>
 <meta name="description" content="Детектор на 474 131 параметр. Контрольні кадри, точність за відстанню та перевірка результатів на CPU.">
 <link rel="icon" href="site/mark.svg?v=ddc8cc2">
-<link rel="stylesheet" href="site/style.css?v=ddc8cc2">
-<script defer src="site/evidence.js"></script>
-<script defer src="site/view.js"></script>
+<link rel="stylesheet" href="site/style.css?v=models1">
+<script defer src="site/evidence.js?v=models1"></script>
+<script defer src="site/view.js?v=models1"></script>
 </head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
@@ -35,13 +35,19 @@ if (!location.hash && 'scrollRestoration' in history) {
 <div class="intro">
 <p class="tag"><i></i> Комп’ютерний зір <span>/</span> ML Engineer</p>
 <h1>Детекція<br> транспорту<br><em>з дрона</em></h1>
-<p class="lead">Було навчено детектор з нуля на чотирьох відео. На двох нових сценах він знайшов <b>25,3 %</b> машин до 200 м і <b>7,5 %</b> на відстані 200–400 м.</p>
-<div class="actions"><button class="btn" id="watch"><svg><use href="#play"/></svg>Дивитися відео</button><a class="btn alt" href="weights/vehicle_wide.pt" download><svg><use href="#down"/></svg>Ваги моделі</a></div>
+<p class="lead">Було навчено детектор з нуля на чотирьох відео. На двох нових сценах він знайшов <b>25,3 %</b> машин до 200 м і <b>7,5 %</b> на відстані 200–400 м.</p>
+<div class="actions"><button class="btn" id="watch"><svg><use href="#play"/></svg>Дивитися відео</button><a id="weights" class="btn alt" href="weights/vehicle_wide.pt" download><svg><use href="#down"/></svg>Ваги моделі</a></div>
 </div>
 <div class="viewer" id="viewer">
+<div class="modelbar">
+<label for="model">Модель</label>
+<select class="model" id="model" aria-label="Модель для кадрів і відео"></select>
+<span id="threshold"></span>
+</div>
 <div class="picture" id="picture">
 <img src="site/frames/eval2_00010.jpg" fetchpriority="high" alt="Транспорт на розв’язці з висоти" id="still">
 <svg id="overlay" aria-hidden="true" preserveAspectRatio="xMidYMid meet"></svg>
+<span id="emptyFrame" hidden>Немає детекцій до 400 м</span>
 <div class="hud"><span id="frame">EVAL 2 / 10</span><button id="enlarge" aria-label="Розгорнути кадр" title="Розгорнути кадр"><svg><use href="#expand"/></svg></button></div>
 </div>
 <div class="viewerbar">
@@ -53,16 +59,16 @@ if (!location.hash && 'scrollRestoration' in history) {
 </div></section>
 <div class="wrap keyfacts">
 <div><strong>474 131</strong><small>параметр із ліміту 500 000</small></div>
-<div><strong>91</strong><small>кадр для навчання</small></div>
+<div id="training"><strong>91</strong><small>кадр для навчання</small></div>
 <div><strong>59</strong><small>контрольних кадрів</small></div>
-<div><strong>0,119</strong><small>mAP@0.5 на двох відео</small></div>
+<div><strong id="ap">0,119</strong><small>mAP@0.5 на двох відео</small></div>
 </div>
 <section id="results" class="wrap block">
 <p class="tag">01 / Контрольна вибірка</p>
 <div class="row"><h2>Як впливає відстань</h2>
 <div class="segments" id="tests" role="group" aria-label="Відео для таблиці й порівняння"><button data-id="all" aria-pressed="true">Разом</button><button data-id="eval">Eval</button><button data-id="eval2">Eval 2</button></div></div>
 <div class="resultgrid">
-<div><div class="tablebox"><table aria-label="Показники основної моделі за відстанню"><thead><tr><th>Основна модель</th><th>0–200 м</th><th>200–400 м</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<div><div class="tablebox"><table aria-label="Показники вибраної моделі за відстанню"><thead><tr><th><select class="model" id="tableModel" aria-label="Модель для таблиці"></select></th><th>0–200 м</th><th>200–400 м</th></tr></thead><tbody id="metrics"></tbody></table></div>
 <p class="caption" id="metanote"></p></div>
 <aside class="insight" aria-live="polite"><p id="rangeTitle"></p><div id="rates"></div><p id="takeaway"></p></aside>
 </div>
@@ -97,8 +103,11 @@ if (!location.hash && 'scrollRestoration' in history) {
 </section>
 </main>
 <footer><div class="wrap"><b>Aerial CV</b><span>Для коду, розмітки та звіту я використовував Claude Code, Codex, Haiku, Opus і Gemini 4 Neon. Робота зайняла понад 8 годин.</span><a data-doc="README.md">README ↗</a></div></footer>
-<dialog id="movie"><div><strong>Модель у русі</strong><button aria-label="Закрити відео" id="close">×</button></div>
+<dialog id="movie"><div><strong>Детекція на відео</strong><button aria-label="Закрити відео" id="close">×</button></div>
+<div class="moviebar"><select class="model" id="movieModel" aria-label="Модель для відео"></select>
 <div class="segments" id="videos" role="group" aria-label="Відео для перегляду"><button data-id="eval">Eval</button><button data-id="eval2">Eval 2</button></div>
-<video controls playsinline preload="none" aria-label="Демонстрація роботи моделі wide"></video></dialog>
+</div>
+<video controls playsinline muted preload="none" aria-label="Демонстрація детекції"></video>
+<p id="movieNote"></p></dialog>
 <noscript>Для перемикання сцен потрібен JavaScript. <a href="https://github.com/GirBP/aerial-vehicle-detection">Звіт і результати</a></noscript>
 </body></html>

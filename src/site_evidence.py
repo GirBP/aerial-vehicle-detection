@@ -31,22 +31,42 @@ def overlay(name, frame, conf):
 
 
 def build():
-    d = load_json(FINAL / "decision.json")
+    protocol = load_json(RESULTS / "protocol.json")
+    models = protocol["candidates"]
     frames = {}
     for c in EVAL_CLIPS:
         labels = load_json(LABELS / f"{c}.json")
-        predictions = load_json(FINAL / "predictions" / f"{c}.json")["frames"]
+        predictions = {}
+        for key, spec in models.items():
+            folder = FINAL if key == protocol["primary"] else RESULTS / "comparisons" / key
+            decision = folder / "decision.json"
+            d = load_json(decision)
+            saved = load_json(folder / "predictions" / f"{c}.json")
+            if (saved["decision_sha256"] != sha256(decision) or d["conf"] != spec["conf"]
+                    or d["weights_sha256"] != spec["sha256"] or d["model_key"] != key or saved["clip"] != c):
+                raise ValueError((key, c))
+            predictions[key] = saved["frames"], d["frozen"]
         frames[c] = []
         for name in load_json(FINAL / "demo" / f"{c}_stills.json")["frames"]:
             path = f"{c}_{name}"
-            if sha256(SITE / "frames" / path) != d["frozen"][f"data/frames/{c}/{name}"]:
-                raise ValueError(path)
-            scale = predictions[name]["scale"]
-            gt = [[x * scale for x in box[:4]] for box in labels[name]]
-            frame = dict(gt=gt, pred=predictions[name]["pred"], view=view_of(c, name, scale))
-            frames[c].append(dict(path=path, number=int(name[:-4]), **overlay(name, frame, d["conf"])))
+            digest = sha256(SITE / "frames" / path)
+            still = dict(path=path, number=int(name[:-4]), models={})
+            for key, (saved, frozen) in predictions.items():
+                if digest != frozen[f"data/frames/{c}/{name}"]:
+                    raise ValueError((path, key))
+                scale = saved[name]["scale"]
+                gt = [[x * scale for x in box[:4]] for box in labels[name]]
+                frame = dict(gt=gt, pred=saved[name]["pred"], view=view_of(c, name, scale))
+                layer = overlay(name, frame, models[key]["conf"])
+                ref = layer.pop("gt")
+                if still.setdefault("gt", ref) != ref:
+                    raise ValueError((path, key, "reference mismatch"))
+                still["models"][key] = dict(hit=layer["hit"], fp=layer["fp"], missed=len(layer["miss"]))
+            frames[c].append(still)
     rows = load_json(RESULTS / "comparisons/comparison.json")
     for row in rows:
+        if row["conf"] != models[row["model"]]["conf"]:
+            raise ValueError((row["model"], "threshold mismatch"))
         folder = FINAL if row["model"] == "kd" else RESULTS / "comparisons" / row["model"]
         m = load_json(folder / "metrics.json")["clips"][row["clip"]]
         t = load_json(folder / "ttfd.json")["clips"][row["clip"]]["bands"][row["band"]]
@@ -57,7 +77,7 @@ def build():
         for k, v in checks.items():
             if row[k] != v and (row[k] is None or v is None or not math.isclose(row[k], v)):
                 raise ValueError((row["model"], row["clip"], row["band"], k, row[k], v))
-    return "const evidence = " + json.dumps(dict(frames=frames, rows=rows), allow_nan=False, separators=(",", ":")) + ";\n"
+    return "const evidence = " + json.dumps(dict(frames=frames, rows=rows, models=models), allow_nan=False, separators=(",", ":")) + ";\n"
 
 
 if __name__ == "__main__":
