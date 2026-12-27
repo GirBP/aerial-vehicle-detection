@@ -1,0 +1,89 @@
+{
+  "primary": "kd",
+  "candidates": {
+    "kd": {
+      "parameters": 474131,
+      "weight": "vehicle_wide.pt",
+      "sha256": "bdf4a6be1a391e27d71e088ce30c95a0f286083dbd976655a71bfb2af57e50f0",
+      "conf": 0.11,
+      "role": "primary"
+    },
+    "control": {
+      "parameters": 474131,
+      "weight": "control.pt",
+      "sha256": "37587d0b00bba932aa87001ddb143c07024f6d2226de957dc6ae512c9f3779d7",
+      "conf": 0.08,
+      "role": "comparison"
+    },
+    "m_then_x": {
+      "parameters": 474131,
+      "weight": "m_then_x.pt",
+      "sha256": "3127d377522a8eeb24261f39de6502da56f446c0ed48bd28f4a61559ebaac9f7",
+      "conf": 0.12,
+      "role": "comparison"
+    },
+    "g1": {
+      "parameters": 474131,
+      "weight": "g1.pt",
+      "sha256": "0ec6939deef4acf3293b2b62aad294683a85351b50a9cacba0ee73556cfdb367",
+      "conf": 0.36,
+      "role": "external"
+    }
+  },
+  "training_checks": {
+    "kd": {
+      "initial_weights": true,
+      "batch_fingerprints": true,
+      "environment": true,
+      "recoveries": 0,
+      "seconds": 1587.4
+    },
+    "control": {
+      "initial_weights": true,
+      "batch_fingerprints": true,
+      "environment": true,
+      "recoveries": 0,
+      "seconds": 336.8
+    },
+    "m_then_x": {
+      "initial_weights": true,
+      "batch_fingerprints": true,
+      "environment": true,
+      "recoveries": 0,
+      "seconds": 1245.3
+    }
+  },
+  "release": "5e327ad03d01f2a38fb4dfff6e04090fe5fcc99db98e2f43f5c9d0958ea078fb",
+  "eval_clips": [
+    "eval",
+    "eval2"
+  ],
+  "validation_sha256": "e63588a821b737b500dc1f64c2c2604b5f59f7b77f94d2b73a5fd8523d72ed2b",
+  "selection_sha256": "a0078c91275f8216547f681d2d8914d5fa4e1aab0fc649c5fd2b46ab938ca8b9",
+  "inference": {
+    "long_side": 1920,
+    "min_score": 0.01,
+    "nms_iou": 0.6,
+    "max_det": 1000,
+    "merge": "single scale"
+  },
+  "match_iou": 0.5,
+  "seed": 0,
+  "checkpoint": "last",
+  "epochs": 40,
+  "calibration": "mean of two band F1 values, 0.01-0.99, ties to higher threshold, A-D only",
+  "reference_sha256": "42f4945c44ecea7271762073bb3dcc8ef7a91a2dbed34613612e3dffd46fa712",
+  "runtime": {
+    "python": "3.13.18",
+    "system": "Linux",
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "cudnn": 92400,
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "ultralytics": "8.4.226",
+    "numpy": "2.4.6",
+    "opencv": "4.14.0"
+  },
+  "utc": "2026-12-27T12:01:48+00:00"
+}

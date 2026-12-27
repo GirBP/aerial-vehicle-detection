@@ -1,0 +1,36 @@
+# Candidate B: the topology of tiny.yaml with the budget moved to the shallow layers
+# (width 0.25 -> 0.5, channels capped), heads P2-P4.
+nc: 1
+reg_max: 4
+scales:
+  # [depth, width, max_channels]
+  t: [0.50, 0.50, 160]
+
+backbone:
+  - [-1, 1, Conv, [32, 3, 2]] # 0-P1/2
+  - [-1, 1, Conv, [64, 3, 2]] # 1-P2/4
+  - [-1, 2, C3k2, [128, False, 0.25]] # 2
+  - [-1, 1, Conv, [128, 3, 2]] # 3-P3/8
+  - [-1, 2, C3k2, [256, False, 0.25]] # 4
+  - [-1, 1, Conv, [256, 3, 2]] # 5-P4/16
+  - [-1, 2, C3k2, [512, True]] # 6
+  - [-1, 1, SPPF, [512, 5]] # 7
+
+head:
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]
+  - [[-1, 4], 1, Concat, [1]]
+  - [-1, 2, C3k2, [256, False]] # 10 (P3)
+
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]
+  - [[-1, 2], 1, Concat, [1]]
+  - [-1, 2, C3k2, [128, False]] # 13 (P2/4)
+
+  - [-1, 1, Conv, [128, 3, 2]]
+  - [[-1, 10], 1, Concat, [1]]
+  - [-1, 2, C3k2, [256, False]] # 16 (P3/8)
+
+  - [-1, 1, Conv, [256, 3, 2]]
+  - [[-1, 7], 1, Concat, [1]]
+  - [-1, 2, C3k2, [512, True]] # 19 (P4/16)
+
+  - [[13, 16, 19], 1, Detect, [nc]]

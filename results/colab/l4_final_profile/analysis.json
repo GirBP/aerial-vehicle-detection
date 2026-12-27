@@ -1,0 +1,225 @@
+{
+  "verified_input_files": 24,
+  "profile": {
+    "series": "full-a6feda3e0b07",
+    "run": "kd_none_s0",
+    "start_utc": "2026-12-26T23:47:51.508+00:00",
+    "host_end_utc": "2026-12-26T23:49:21.546+00:00",
+    "host_samples": 90,
+    "counters": 35,
+    "samples_per_counter": 90187,
+    "completed_epoch_changes_elapsed_s": [
+      [
+        11.0,
+        14
+      ],
+      [
+        51.0,
+        15
+      ]
+    ],
+    "gpu_full_seconds": 90,
+    "ignored_partial_bucket_start_s": 90,
+    "seconds_below_gr_active_pct": {
+      "80": 3,
+      "90": 3,
+      "95": 3,
+      "97": 3
+    },
+    "gr_active_below_90_by_second": {
+      "9": 73.827,
+      "49": 74.252,
+      "89": 74.696
+    },
+    "other_seconds_mean_gr_active_pct": 98.697,
+    "other_seconds_min_gr_active_pct": 97.227,
+    "gr_active_shortfall_vs_other_seconds_in_s": 0.7332,
+    "vram_used_pct": 39.311,
+    "vram_free_gib": 13.6514,
+    "power_ratio_pct": 99.239,
+    "training_read_mib_s_max": 0.0,
+    "gpu_clock_source": "nvidia-smi in system.csv. Nsight clock entries have inconsistent units.",
+    "scope": "Whole-device averages, no kernel tracing. The GR shortfall is an area relative to the mean of the other 87 seconds. It is not predicted wall-time savings."
+  },
+  "paired_runs": {
+    "scope": "Four held-out training clips, not eval/eval2. One seed. train_seconds includes fold preparation, not post-training prediction.",
+    "protocol_id": "a6feda3e0b0782a0a57531a2f5fa69ec5f2a5148c4dfc180f32462af964391e3",
+    "seed": 0,
+    "winner": "kd",
+    "parameters": 474131,
+    "environment": {
+      "python": "3.13.18",
+      "system": "Linux",
+      "gpu": "NVIDIA L4",
+      "cuda": "13.0",
+      "cudnn": 92400,
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "ultralytics": "8.4.226",
+      "numpy": "2.4.6",
+      "opencv": "4.14.0"
+    },
+    "model": "wide",
+    "settings": {
+      "imgsz": 640,
+      "pretrained": false,
+      "scale": 0.9,
+      "mosaic": 1.0,
+      "close_mosaic": 5,
+      "fliplr": 0.5,
+      "flipud": 0.5,
+      "degrees": 0.0,
+      "amp": false,
+      "patience": 0,
+      "plots": false,
+      "hsv_h": 0.03,
+      "hsv_s": 0.9,
+      "hsv_v": 0.6,
+      "epochs": 40,
+      "batch": 12,
+      "cache": "ram",
+      "val": false,
+      "fraction": 1.0,
+      "nbs": 64
+    },
+    "distillation": {
+      "weight": 5.0,
+      "scale": 2.0,
+      "chunk": 4,
+      "half": true,
+      "teacher_sha256": "9fdd44a31c504547ffb81d2c6d9e6dac3493c8eaa8b0398d3f43bae6c7003e92"
+    },
+    "paired_initial_weights_and_batches_match": true,
+    "train_seconds": {
+      "control": 1012.2,
+      "kd": 4739.2
+    },
+    "kd_control_ratio": 4.682079,
+    "kd_share_of_train_pct": 82.4008,
+    "delta_f1_at_own_thresholds": 0.023782,
+    "delta_f1_at_control_threshold": 0.0109,
+    "delta_ap50": 0.013647,
+    "selection": {
+      "control": {
+        "threshold": 0.08,
+        "mean_band_f1": 0.169017813,
+        "ap50": 0.078351601,
+        "f1_at_control_threshold": 0.169017813
+      },
+      "kd": {
+        "threshold": 0.11,
+        "mean_band_f1": 0.192799708,
+        "ap50": 0.091998669,
+        "f1_at_control_threshold": 0.179917533
+      }
+    },
+    "comparison": {
+      "A": {
+        "kd_control_ratio": 4.6543,
+        "ap50_control": 0.158845548,
+        "ap50_kd": 0.185745685,
+        "ap50_delta": 0.0269
+      },
+      "B": {
+        "kd_control_ratio": 4.6498,
+        "ap50_control": 0.138343746,
+        "ap50_kd": 0.081582064,
+        "ap50_delta": -0.056762
+      },
+      "C": {
+        "kd_control_ratio": 4.7308,
+        "ap50_control": 0.094966174,
+        "ap50_kd": 0.304387205,
+        "ap50_delta": 0.209421
+      },
+      "D": {
+        "kd_control_ratio": 4.6874,
+        "ap50_control": 0.045591988,
+        "ap50_kd": 0.041500638,
+        "ap50_delta": -0.004091
+      }
+    },
+    "runs": {
+      "control_noA_s0": {
+        "record_sha256": "3d19e76923147f885b5b2d8152732817b4f33a45af6abbe3482c92ab2da44371",
+        "epochs_sha256": "ff048550cbad539125c306bbb0772292a10130a7fbe290a63b1f97aaea0db07f",
+        "train_seconds": 248.2,
+        "total_seconds": 248.6,
+        "median_epoch_seconds": 5.82,
+        "tiles": 417,
+        "peak_reserved_gib": 6.17,
+        "peak_allocated_gib": 4.7
+      },
+      "kd_noA_s0": {
+        "record_sha256": "b4997a5033f2c16aabe15565649b4ec7df5fac856c377e2c71f5e89fb3e3b00d",
+        "epochs_sha256": "8e9fa1ccdf8d781865eaf93408f23b85fbf9f855af02f23a2e8f2fb725914fd4",
+        "train_seconds": 1155.2,
+        "total_seconds": 1158.0,
+        "median_epoch_seconds": 28.46,
+        "tiles": 417,
+        "peak_reserved_gib": 8.42,
+        "peak_allocated_gib": 6.68
+      },
+      "control_noB_s0": {
+        "record_sha256": "4366b206812a4df8a19f706aa9aae4948089cc0b55ee31e605aad8cbc95593ee",
+        "epochs_sha256": "e9b5be4c1b8b96a0434c6a7837c28589576d0d989a7702e434bd77cadabdb262",
+        "train_seconds": 248.7,
+        "total_seconds": 249.2,
+        "median_epoch_seconds": 5.83,
+        "tiles": 417,
+        "peak_reserved_gib": 6.26,
+        "peak_allocated_gib": 4.7
+      },
+      "kd_noB_s0": {
+        "record_sha256": "93bd3bf879f804f11e92388285b982561a110161fa34a379ed282f7a419fbe43",
+        "epochs_sha256": "64c1424219f12e275ae3d5b238c0b7aeeed3505915d149757abd409e84425b45",
+        "train_seconds": 1156.4,
+        "total_seconds": 1159.3,
+        "median_epoch_seconds": 28.49,
+        "tiles": 417,
+        "peak_reserved_gib": 8.49,
+        "peak_allocated_gib": 6.68
+      },
+      "control_noC_s0": {
+        "record_sha256": "af798524ea61b239093c61177bb388e7ed2d4cd2d64e5f8c79ebcf73a81cc5cc",
+        "epochs_sha256": "74cdfad3488895aaf49877e75570e156fed64e9ca6aac546d1982993e9d1ae56",
+        "train_seconds": 280.8,
+        "total_seconds": 281.4,
+        "median_epoch_seconds": 6.605,
+        "tiles": 480,
+        "peak_reserved_gib": 6.06,
+        "peak_allocated_gib": 4.55
+      },
+      "kd_noC_s0": {
+        "record_sha256": "52ac26567162eafd4e51979db7467e835bb8b979e057d35d0a8c30b165babc29",
+        "epochs_sha256": "5f14c276ca77c03736adecd99e1b56ddef3738adbf5536804c41f0b4ddcbb5e6",
+        "train_seconds": 1328.4,
+        "total_seconds": 1331.3,
+        "median_epoch_seconds": 32.71,
+        "tiles": 480,
+        "peak_reserved_gib": 8.39,
+        "peak_allocated_gib": 6.68
+      },
+      "control_noD_s0": {
+        "record_sha256": "0ae66347e4c9098c5449a7508fc6ce8a8f8112626d5489d17ad696e498de060f",
+        "epochs_sha256": "cd24c0304f3db8767d7317af38380696955b64ded6b1cc0f7a6461b42a0ada0f",
+        "train_seconds": 234.5,
+        "total_seconds": 235.2,
+        "median_epoch_seconds": 5.48,
+        "tiles": 393,
+        "peak_reserved_gib": 6.14,
+        "peak_allocated_gib": 4.58
+      },
+      "kd_noD_s0": {
+        "record_sha256": "ea2586a790adf4a805bce3e016a07b6e860fd32d8d826edaa58667fa1fa6d4bb",
+        "epochs_sha256": "af7e70a02b8127534eade1a6e3a9fbd75583f7ce97e1248ea1324282f1b8a022",
+        "train_seconds": 1099.2,
+        "total_seconds": 1102.3,
+        "median_epoch_seconds": 27.07,
+        "tiles": 393,
+        "peak_reserved_gib": 8.46,
+        "peak_allocated_gib": 6.68
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+arch    params  runs  AP mean +- sd     F1 mean +- sd     0-200 m rate/prec  200-400 m rate/prec
+wide    474131    3   0.786 +- 0.006   0.769 +- 0.007      0.70 / 0.76        0.76 / 0.89
+ctx_p5  413808    3   0.774 +- 0.011   0.753 +- 0.011      0.67 / 0.78        0.70 / 0.92
+ctx     443719    3   0.760 +- 0.021   0.735 +- 0.018      0.66 / 0.73        0.73 / 0.87
+
+best by mean AP: wide, ahead of ctx_p5 by 0.012 (standard error of the difference 0.007): NOT a clear difference, within the spread between seeds

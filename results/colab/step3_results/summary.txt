@@ -1,0 +1,11 @@
+variant       seeds  AP mean  F1     conf  0-200m rate/prec   200-400m rate/prec   AP by held-out clip
+all               3  0.060    0.165  0.08  0.18 / 0.18        0.13 / 0.14        A 0.083  B 0.099  C 0.210  D 0.027
+rot_aug           1  0.047    0.158  0.12  0.15 / 0.19        0.12 / 0.16        A 0.061  B 0.188  C 0.213  D 0.016
+rot               1  0.044    0.127  0.08  0.20 / 0.11        0.12 / 0.09        A 0.041  B 0.103  C 0.171  D 0.049
+aug               1  0.043    0.138  0.10  0.08 / 0.10        0.20 / 0.21        A 0.096  B 0.114  C 0.039  D 0.023
+nopaint_aug       1  0.042    0.126  0.08  0.10 / 0.11        0.15 / 0.15        A 0.082  B 0.108  C 0.067  D 0.028
+nopaint_rot       1  0.035    0.102  0.10  0.13 / 0.14        0.06 / 0.05        A 0.018  B 0.063  C 0.162  D 0.033
+nopaint           1  0.028    0.081  0.10  0.08 / 0.11        0.06 / 0.08        A 0.008  B 0.169  C 0.052  D 0.022
+base              3  0.024    0.084  0.06  0.12 / 0.08        0.12 / 0.05        A 0.035  B 0.089  C 0.050  D 0.026
+BEST: all, AP +0.036 against base over seeds [0, 1, 2] (standard error 0.003) -> PROVEN gain
+CHOICE for the final training: variant all, confidence threshold 0.08

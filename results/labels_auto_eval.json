@@ -1,0 +1,1 @@
+{"rule": {"yes": 3, "src": 3, "conf": 0.4, "temp": 0, "need_temp": false, "rel": 0.35}, "counts": {"label": 4637, "drop": 8071, "ignore": 6564, "frames": 59}, "cost_usd": {"search": 0.865, "check": 3.27, "check_teacher_only": 3.327}, "cost_usd_total": 7.462, "per_clip": {"eval": {"frames": 31, "labels": 78, "ignore": 34}, "eval2": {"frames": 28, "labels": 4559, "ignore": 6530}}}

@@ -1,0 +1,45 @@
+# Candidate C: as ctx.yaml plus a detection head at stride 32 (P2-P5).
+nc: 1
+reg_max: 4
+scales:
+  # [depth, width, max_channels]
+  t: [0.50, 0.50, 112]
+
+backbone:
+  - [-1, 1, Conv, [32, 3, 2]] # 0-P1/2
+  - [-1, 1, Conv, [64, 3, 2]] # 1-P2/4
+  - [-1, 2, C3k2, [128, False, 0.25]] # 2
+  - [-1, 1, Conv, [128, 3, 2]] # 3-P3/8
+  - [-1, 2, C3k2, [256, False, 0.25]] # 4
+  - [-1, 1, Conv, [256, 3, 2]] # 5-P4/16
+  - [-1, 2, C3k2, [256, True]] # 6
+  - [-1, 1, Conv, [256, 3, 2]] # 7-P5/32
+  - [-1, 2, C3k2, [256, True]] # 8
+  - [-1, 1, SPPF, [256, 5]] # 9
+
+head:
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]
+  - [[-1, 6], 1, Concat, [1]]
+  - [-1, 2, C3k2, [256, False]] # 12 (P4)
+
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]
+  - [[-1, 4], 1, Concat, [1]]
+  - [-1, 2, C3k2, [256, False]] # 15 (P3)
+
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]
+  - [[-1, 2], 1, Concat, [1]]
+  - [-1, 2, C3k2, [128, False]] # 18 (P2/4)
+
+  - [-1, 1, Conv, [128, 3, 2]]
+  - [[-1, 15], 1, Concat, [1]]
+  - [-1, 2, C3k2, [256, False]] # 21 (P3/8)
+
+  - [-1, 1, Conv, [256, 3, 2]]
+  - [[-1, 12], 1, Concat, [1]]
+  - [-1, 2, C3k2, [256, False]] # 24 (P4/16)
+
+  - [-1, 1, Conv, [256, 3, 2]]
+  - [[-1, 9], 1, Concat, [1]]
+  - [-1, 2, C3k2, [256, True]] # 27 (P5/32)
+
+  - [[18, 21, 24, 27], 1, Detect, [nc]]

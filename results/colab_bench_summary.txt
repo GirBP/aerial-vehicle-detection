@@ -1,0 +1,25 @@
+Замір швидкості навчання в Colab (colab/colab_bench.py), 15.12.
+GPU NVIDIA L4, Ultralytics 8.4.226, torch 2.14.1, набір data/yolo_holdout (412 навчальних фрагментів), 4 епохи, seed 0.
+Мета — час однієї епохи й пам'ять GPU. mAP після 4 епох нічого не означає щодо якості.
+Джерело: вивід комірки в Colab, 20.12.
+Команди в Colab:
+  !unzip -qo "/content/drive/MyDrive/Colab Notebooks/colab_bundle.zip" -d /content
+  !pip install -q ultralytics==8.4.226
+  %cd /content/colab_bundle
+  !python colab_bench.py
+Архів і скрипт є в проєкті: colab/colab_bundle.zip, colab/colab_bench.py. Блокнот запуску: colab/test_4l.ipynb, сирий результат: results/colab/result_bench.json.
+
+arch     batch  amp    cache  epoch s  40 epochs, min  GPU GB  vs Mac
+ctx         12  False  False      4.7             3.1     6.0    6.1x
+ctx         12  False  ram        4.7             3.1     5.9    6.1x
+ctx         12  True   ram        2.8             1.9     3.3   10.1x
+ctx         32  False  ram        5.1             3.4    12.5    5.6x
+ctx         32  True   ram        2.7             1.8     8.8   10.6x
+ctx         64  True   ram        2.9             1.9    14.5   10.0x
+tiny        12  False  ram        3.3             2.2     4.4    6.6x
+ctx_p5      12  False  ram        4.6             3.1     5.4    6.4x
+wide        12  False  ram        5.0             3.3     6.1    5.8x
+p2p3        12  False  ram        5.0             3.3     6.1    5.4x
+
+Висновки: змішана точність (amp) прискорює епоху в 1,7 раза; більший пакет (32, 64) не прискорює;
+кешування в пам'яті нічого не дає і, за попередженням Ultralytics, порушує відтворюваність.

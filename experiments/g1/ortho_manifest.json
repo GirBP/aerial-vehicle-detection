@@ -1,0 +1,1703 @@
+[
+{
+"name": "CZ06_1",
+"source": "CZ",
+"lon": 14.491778,
+"lat": 48.972014,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1539
+},
+{
+"name": "NL13_1",
+"source": "NL",
+"lon": 5.827587,
+"lat": 53.192496,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1769
+},
+{
+"name": "DE14_1",
+"source": "DE",
+"lon": 6.877882,
+"lat": 51.353645,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1233
+},
+{
+"name": "CZ07_0",
+"source": "CZ",
+"lon": 15.836266,
+"lat": 50.212189,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1644
+},
+{
+"name": "NL22_2",
+"source": "NL",
+"lon": 4.770832,
+"lat": 52.322593,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1557
+},
+{
+"name": "CZ03_1",
+"source": "CZ",
+"lon": 13.359592,
+"lat": 49.734908,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1397
+},
+{
+"name": "CZ01_2",
+"source": "CZ",
+"lon": 16.597793,
+"lat": 49.183195,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1585
+},
+{
+"name": "DE00_0",
+"source": "DE",
+"lon": 6.951473,
+"lat": 50.94435,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1221
+},
+{
+"name": "DE13_0",
+"source": "DE",
+"lon": 6.589341,
+"lat": 51.349622,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1376
+},
+{
+"name": "NL03_1",
+"source": "NL",
+"lon": 4.298437,
+"lat": 52.059582,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1540
+},
+{
+"name": "DE06_2",
+"source": "DE",
+"lon": 7.138937,
+"lat": 51.245868,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1631
+},
+{
+"name": "NL06_0",
+"source": "NL",
+"lon": 5.069602,
+"lat": 51.565455,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1842
+},
+{
+"name": "CH01_2",
+"source": "CH",
+"lon": 6.147263,
+"lat": 46.19334,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2488
+},
+{
+"name": "NL05_2",
+"source": "NL",
+"lon": 6.590854,
+"lat": 53.22069,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1465
+},
+{
+"name": "DE04_2",
+"source": "DE",
+"lon": 6.760993,
+"lat": 51.438545,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1064
+},
+{
+"name": "NL08_1",
+"source": "NL",
+"lon": 4.741313,
+"lat": 51.577588,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1692
+},
+{
+"name": "NL16_0",
+"source": "NL",
+"lon": 5.080882,
+"lat": 52.072709,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1202
+},
+{
+"name": "NL21_0",
+"source": "NL",
+"lon": 4.852598,
+"lat": 52.353779,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1502
+},
+{
+"name": "NL23_2",
+"source": "NL",
+"lon": 5.966169,
+"lat": 51.995536,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1466
+},
+{
+"name": "NL07_0",
+"source": "NL",
+"lon": 5.265853,
+"lat": 52.369195,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1527
+},
+{
+"name": "CH07_1",
+"source": "CH",
+"lon": 9.360289,
+"lat": 47.435523,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2538
+},
+{
+"name": "NL17_0",
+"source": "NL",
+"lon": 4.379161,
+"lat": 52.049323,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1560
+},
+{
+"name": "NL11_2",
+"source": "NL",
+"lon": 6.088472,
+"lat": 52.52473,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1120
+},
+{
+"name": "CH03_1",
+"source": "CH",
+"lon": 7.441625,
+"lat": 46.962095,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2392
+},
+{
+"name": "DE16_2",
+"source": "DE",
+"lon": 6.985477,
+"lat": 51.058069,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1531
+},
+{
+"name": "NL10_0",
+"source": "NL",
+"lon": 5.870663,
+"lat": 51.980634,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1550
+},
+{
+"name": "NL11_1",
+"source": "NL",
+"lon": 6.076823,
+"lat": 52.531316,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1129
+},
+{
+"name": "NL14_0",
+"source": "NL",
+"lon": 6.889355,
+"lat": 52.237882,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1608
+},
+{
+"name": "CZ00_2",
+"source": "CZ",
+"lon": 14.425056,
+"lat": 50.085576,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1553
+},
+{
+"name": "DE05_1",
+"source": "DE",
+"lon": 7.21176,
+"lat": 51.493198,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1322
+},
+{
+"name": "CH07_2",
+"source": "CH",
+"lon": 9.358163,
+"lat": 47.409555,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2254
+},
+{
+"name": "NL11_0",
+"source": "NL",
+"lon": 6.064199,
+"lat": 52.526899,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1379
+},
+{
+"name": "DE14_2",
+"source": "DE",
+"lon": 6.876596,
+"lat": 51.363593,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1167
+},
+{
+"name": "CH03_0",
+"source": "CH",
+"lon": 7.435104,
+"lat": 46.954529,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2547
+},
+{
+"name": "CH05_0",
+"source": "CH",
+"lon": 8.739382,
+"lat": 47.506242,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2594
+},
+{
+"name": "CZ04_1",
+"source": "CZ",
+"lon": 15.047716,
+"lat": 50.75571,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1562
+},
+{
+"name": "NL07_1",
+"source": "NL",
+"lon": 5.27737,
+"lat": 52.342607,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1644
+},
+{
+"name": "NL18_1",
+"source": "NL",
+"lon": 4.586046,
+"lat": 51.862844,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1345
+},
+{
+"name": "CH01_1",
+"source": "CH",
+"lon": 6.144769,
+"lat": 46.205915,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 1903
+},
+{
+"name": "CZ07_2",
+"source": "CZ",
+"lon": 15.808221,
+"lat": 50.200169,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1630
+},
+{
+"name": "NL10_1",
+"source": "NL",
+"lon": 5.873588,
+"lat": 51.973384,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1582
+},
+{
+"name": "CH09_2",
+"source": "CH",
+"lon": 7.226201,
+"lat": 47.144373,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2710
+},
+{
+"name": "DE03_1",
+"source": "DE",
+"lon": 7.000564,
+"lat": 51.464223,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1235
+},
+{
+"name": "CZ08_0",
+"source": "CZ",
+"lon": 15.788148,
+"lat": 50.018617,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1766
+},
+{
+"name": "DE03_0",
+"source": "DE",
+"lon": 6.987709,
+"lat": 51.454795,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1272
+},
+{
+"name": "NL09_1",
+"source": "NL",
+"lon": 5.842786,
+"lat": 51.810534,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1597
+},
+{
+"name": "NL00_1",
+"source": "NL",
+"lon": 5.120232,
+"lat": 52.103496,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1616
+},
+{
+"name": "CZ00_1",
+"source": "CZ",
+"lon": 14.440465,
+"lat": 50.065551,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1545
+},
+{
+"name": "CH04_2",
+"source": "CH",
+"lon": 6.623663,
+"lat": 46.530752,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2457
+},
+{
+"name": "DE09_2",
+"source": "DE",
+"lon": 7.613555,
+"lat": 51.959347,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1389
+},
+{
+"name": "CH09_0",
+"source": "CH",
+"lon": 7.227555,
+"lat": 47.141323,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2570
+},
+{
+"name": "NL18_0",
+"source": "NL",
+"lon": 4.613325,
+"lat": 51.880548,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1187
+},
+{
+"name": "DE08_0",
+"source": "DE",
+"lon": 7.071621,
+"lat": 50.729722,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1220
+},
+{
+"name": "NL08_2",
+"source": "NL",
+"lon": 4.764457,
+"lat": 51.576971,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1602
+},
+{
+"name": "NL02_0",
+"source": "NL",
+"lon": 4.47832,
+"lat": 51.913915,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1504
+},
+{
+"name": "CZ04_0",
+"source": "CZ",
+"lon": 15.07466,
+"lat": 50.782835,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1732
+},
+{
+"name": "DE12_0",
+"source": "DE",
+"lon": 7.107574,
+"lat": 51.525574,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1300
+},
+{
+"name": "CZ03_2",
+"source": "CZ",
+"lon": 13.389466,
+"lat": 49.737854,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1692
+},
+{
+"name": "NL19_0",
+"source": "NL",
+"lon": 5.419967,
+"lat": 52.16798,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1462
+},
+{
+"name": "NL23_0",
+"source": "NL",
+"lon": 5.964054,
+"lat": 52.006593,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1588
+},
+{
+"name": "DE16_0",
+"source": "DE",
+"lon": 7.018019,
+"lat": 51.031542,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1192
+},
+{
+"name": "DE10_1",
+"source": "DE",
+"lon": 6.104149,
+"lat": 50.763849,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1231
+},
+{
+"name": "CH02_1",
+"source": "CH",
+"lon": 7.610901,
+"lat": 47.563585,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2572
+},
+{
+"name": "NL13_0",
+"source": "NL",
+"lon": 5.817299,
+"lat": 53.185325,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1553
+},
+{
+"name": "DE13_2",
+"source": "DE",
+"lon": 6.557059,
+"lat": 51.335624,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1446
+},
+{
+"name": "NL17_2",
+"source": "NL",
+"lon": 4.366799,
+"lat": 52.0743,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1459
+},
+{
+"name": "NL21_1",
+"source": "NL",
+"lon": 4.842791,
+"lat": 52.342744,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1243
+},
+{
+"name": "NL03_2",
+"source": "NL",
+"lon": 4.288416,
+"lat": 52.053352,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1449
+},
+{
+"name": "NL09_2",
+"source": "NL",
+"lon": 5.827115,
+"lat": 51.807721,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1754
+},
+{
+"name": "NL09_0",
+"source": "NL",
+"lon": 5.873584,
+"lat": 51.806831,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1562
+},
+{
+"name": "CH04_1",
+"source": "CH",
+"lon": 6.651046,
+"lat": 46.525856,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2554
+},
+{
+"name": "NL01_0",
+"source": "NL",
+"lon": 4.89468,
+"lat": 52.384124,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 917
+},
+{
+"name": "CH09_1",
+"source": "CH",
+"lon": 7.229913,
+"lat": 47.129776,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 1663
+},
+{
+"name": "CZ05_2",
+"source": "CZ",
+"lon": 17.258315,
+"lat": 49.609247,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1758
+},
+{
+"name": "DE01_0",
+"source": "DE",
+"lon": 6.798813,
+"lat": 51.224318,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1377
+},
+{
+"name": "CZ01_0",
+"source": "CZ",
+"lon": 16.611803,
+"lat": 49.191325,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1618
+},
+{
+"name": "CH00_2",
+"source": "CH",
+"lon": 8.524393,
+"lat": 47.374053,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2510
+},
+{
+"name": "NL15_0",
+"source": "NL",
+"lon": 4.618517,
+"lat": 52.378154,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1636
+},
+{
+"name": "NL19_1",
+"source": "NL",
+"lon": 5.476211,
+"lat": 52.174722,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1421
+},
+{
+"name": "DE04_0",
+"source": "DE",
+"lon": 6.785963,
+"lat": 51.435555,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1373
+},
+{
+"name": "NL15_2",
+"source": "NL",
+"lon": 4.674218,
+"lat": 52.377567,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1632
+},
+{
+"name": "NL18_2",
+"source": "NL",
+"lon": 4.583913,
+"lat": 51.868119,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1327
+},
+{
+"name": "NL16_2",
+"source": "NL",
+"lon": 5.070354,
+"lat": 52.051029,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1493
+},
+{
+"name": "DE16_1",
+"source": "DE",
+"lon": 6.988617,
+"lat": 51.044056,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1344
+},
+{
+"name": "DE12_2",
+"source": "DE",
+"lon": 7.076959,
+"lat": 51.506415,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1234
+},
+{
+"name": "NL22_0",
+"source": "NL",
+"lon": 4.775642,
+"lat": 52.331344,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1591
+},
+{
+"name": "CZ08_2",
+"source": "CZ",
+"lon": 15.806805,
+"lat": 50.038816,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1723
+},
+{
+"name": "DE07_1",
+"source": "DE",
+"lon": 8.533734,
+"lat": 52.041603,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1465
+},
+{
+"name": "DE07_0",
+"source": "DE",
+"lon": 8.532945,
+"lat": 52.030921,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1283
+},
+{
+"name": "CZ06_0",
+"source": "CZ",
+"lon": 14.479283,
+"lat": 48.989836,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1404
+},
+{
+"name": "DE15_1",
+"source": "DE",
+"lon": 7.067232,
+"lat": 50.954089,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1020
+},
+{
+"name": "NL12_1",
+"source": "NL",
+"lon": 5.709258,
+"lat": 50.858697,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1323
+},
+{
+"name": "CH00_1",
+"source": "CH",
+"lon": 8.524044,
+"lat": 47.362422,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2466
+},
+{
+"name": "DE06_1",
+"source": "DE",
+"lon": 7.130431,
+"lat": 51.267016,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1658
+},
+{
+"name": "DE05_0",
+"source": "DE",
+"lon": 7.231081,
+"lat": 51.478989,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1391
+},
+{
+"name": "CH06_0",
+"source": "CH",
+"lon": 8.292443,
+"lat": 47.051718,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2804
+},
+{
+"name": "DE13_1",
+"source": "DE",
+"lon": 6.61209,
+"lat": 51.339048,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1270
+},
+{
+"name": "NL14_1",
+"source": "NL",
+"lon": 6.910707,
+"lat": 52.207062,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1683
+},
+{
+"name": "CZ07_1",
+"source": "CZ",
+"lon": 15.836134,
+"lat": 50.199413,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1685
+},
+{
+"name": "DE10_0",
+"source": "DE",
+"lon": 6.063688,
+"lat": 50.770109,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1328
+},
+{
+"name": "CZ01_1",
+"source": "CZ",
+"lon": 16.627577,
+"lat": 49.185622,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1353
+},
+{
+"name": "DE14_0",
+"source": "DE",
+"lon": 6.867262,
+"lat": 51.369199,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1203
+},
+{
+"name": "DE02_0",
+"source": "DE",
+"lon": 7.452251,
+"lat": 51.507946,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1392
+},
+{
+"name": "NL02_1",
+"source": "NL",
+"lon": 4.47762,
+"lat": 51.939941,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1426
+},
+{
+"name": "CH04_0",
+"source": "CH",
+"lon": 6.635001,
+"lat": 46.523623,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2427
+},
+{
+"name": "NL20_2",
+"source": "NL",
+"lon": 5.150075,
+"lat": 52.060511,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1487
+},
+{
+"name": "DE11_2",
+"source": "DE",
+"lon": 6.456469,
+"lat": 51.180469,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1117
+},
+{
+"name": "DE17_1",
+"source": "DE",
+"lon": 6.812181,
+"lat": 51.442681,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1164
+},
+{
+"name": "DE09_1",
+"source": "DE",
+"lon": 7.62486,
+"lat": 51.973867,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1344
+},
+{
+"name": "NL16_1",
+"source": "NL",
+"lon": 5.030927,
+"lat": 52.065316,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1250
+},
+{
+"name": "NL08_0",
+"source": "NL",
+"lon": 4.78351,
+"lat": 51.569945,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1705
+},
+{
+"name": "NL14_2",
+"source": "NL",
+"lon": 6.867911,
+"lat": 52.211501,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1859
+},
+{
+"name": "DE03_2",
+"source": "DE",
+"lon": 7.01143,
+"lat": 51.473687,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1360
+},
+{
+"name": "NL23_1",
+"source": "NL",
+"lon": 5.978085,
+"lat": 51.999435,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1572
+},
+{
+"name": "DE05_2",
+"source": "DE",
+"lon": 7.234171,
+"lat": 51.477922,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1313
+},
+{
+"name": "NL04_1",
+"source": "NL",
+"lon": 5.453677,
+"lat": 51.433244,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1541
+},
+{
+"name": "CZ06_2",
+"source": "CZ",
+"lon": 14.486549,
+"lat": 48.957652,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1494
+},
+{
+"name": "DE02_2",
+"source": "DE",
+"lon": 7.446893,
+"lat": 51.520879,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1221
+},
+{
+"name": "CH08_1",
+"source": "CH",
+"lon": 8.973941,
+"lat": 46.010115,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2673
+},
+{
+"name": "DE02_1",
+"source": "DE",
+"lon": 7.47491,
+"lat": 51.525304,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1297
+},
+{
+"name": "DE01_1",
+"source": "DE",
+"lon": 6.770099,
+"lat": 51.223441,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1136
+},
+{
+"name": "NL01_1",
+"source": "NL",
+"lon": 4.884752,
+"lat": 52.360775,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1460
+},
+{
+"name": "NL00_2",
+"source": "NL",
+"lon": 5.102383,
+"lat": 52.098648,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1494
+},
+{
+"name": "CZ05_0",
+"source": "CZ",
+"lon": 17.238062,
+"lat": 49.610798,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1613
+},
+{
+"name": "CZ02_1",
+"source": "CZ",
+"lon": 18.275959,
+"lat": 49.823252,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1530
+},
+{
+"name": "NL20_0",
+"source": "NL",
+"lon": 5.125086,
+"lat": 52.069472,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1531
+},
+{
+"name": "DE18_1",
+"source": "DE",
+"lon": 7.549182,
+"lat": 51.424918,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1268
+},
+{
+"name": "NL04_0",
+"source": "NL",
+"lon": 5.487269,
+"lat": 51.44963,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1384
+},
+{
+"name": "CZ09_0",
+"source": "CZ",
+"lon": 17.684592,
+"lat": 49.228868,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1731
+},
+{
+"name": "CH06_1",
+"source": "CH",
+"lon": 8.287579,
+"lat": 47.057562,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2388
+},
+{
+"name": "DE15_2",
+"source": "DE",
+"lon": 7.034271,
+"lat": 50.951016,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1224
+},
+{
+"name": "CH03_2",
+"source": "CH",
+"lon": 7.448694,
+"lat": 46.961636,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2464
+},
+{
+"name": "DE11_0",
+"source": "DE",
+"lon": 6.45061,
+"lat": 51.167915,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1241
+},
+{
+"name": "DE06_0",
+"source": "DE",
+"lon": 7.132591,
+"lat": 51.245353,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1466
+},
+{
+"name": "CZ09_2",
+"source": "CZ",
+"lon": 17.679959,
+"lat": 49.23612,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1913
+},
+{
+"name": "NL06_2",
+"source": "NL",
+"lon": 5.090226,
+"lat": 51.555527,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1598
+},
+{
+"name": "DE17_2",
+"source": "DE",
+"lon": 6.783574,
+"lat": 51.436153,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1361
+},
+{
+"name": "NL12_0",
+"source": "NL",
+"lon": 5.677439,
+"lat": 50.838515,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1315
+},
+{
+"name": "CZ03_0",
+"source": "CZ",
+"lon": 13.381357,
+"lat": 49.74556,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1398
+},
+{
+"name": "CZ09_1",
+"source": "CZ",
+"lon": 17.672783,
+"lat": 49.22447,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1686
+},
+{
+"name": "NL03_0",
+"source": "NL",
+"lon": 4.324342,
+"lat": 52.060241,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1488
+},
+{
+"name": "NL04_2",
+"source": "NL",
+"lon": 5.499331,
+"lat": 51.437667,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1595
+},
+{
+"name": "CZ02_0",
+"source": "CZ",
+"lon": 18.254035,
+"lat": 49.824976,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1563
+},
+{
+"name": "DE00_1",
+"source": "DE",
+"lon": 6.974434,
+"lat": 50.923133,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1011
+},
+{
+"name": "NL20_1",
+"source": "NL",
+"lon": 5.163409,
+"lat": 52.058532,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1246
+},
+{
+"name": "NL10_2",
+"source": "NL",
+"lon": 5.875556,
+"lat": 51.990233,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1512
+},
+{
+"name": "NL13_2",
+"source": "NL",
+"lon": 5.781084,
+"lat": 53.210371,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1666
+},
+{
+"name": "NL05_0",
+"source": "NL",
+"lon": 6.581609,
+"lat": 53.209179,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1573
+},
+{
+"name": "CH06_2",
+"source": "CH",
+"lon": 8.307775,
+"lat": 47.039391,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2489
+},
+{
+"name": "DE08_2",
+"source": "DE",
+"lon": 7.075417,
+"lat": 50.745537,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1176
+},
+{
+"name": "DE10_2",
+"source": "DE",
+"lon": 6.075546,
+"lat": 50.788155,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1433
+},
+{
+"name": "CZ00_0",
+"source": "CZ",
+"lon": 14.45644,
+"lat": 50.074631,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1523
+},
+{
+"name": "NL22_1",
+"source": "NL",
+"lon": 4.779358,
+"lat": 52.336284,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1620
+},
+{
+"name": "DE18_0",
+"source": "DE",
+"lon": 7.548554,
+"lat": 51.412747,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1284
+},
+{
+"name": "NL05_1",
+"source": "NL",
+"lon": 6.572209,
+"lat": 53.20991,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1745
+},
+{
+"name": "DE04_1",
+"source": "DE",
+"lon": 6.748268,
+"lat": 51.448999,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1050
+},
+{
+"name": "NL21_2",
+"source": "NL",
+"lon": 4.866702,
+"lat": 52.329178,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1465
+},
+{
+"name": "CH05_1",
+"source": "CH",
+"lon": 8.696587,
+"lat": 47.501863,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2648
+},
+{
+"name": "CZ08_1",
+"source": "CZ",
+"lon": 15.785831,
+"lat": 50.036882,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1631
+},
+{
+"name": "DE01_2",
+"source": "DE",
+"lon": 6.757597,
+"lat": 51.242899,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1456
+},
+{
+"name": "NL15_1",
+"source": "NL",
+"lon": 4.634582,
+"lat": 52.376189,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1600
+},
+{
+"name": "NL00_0",
+"source": "NL",
+"lon": 5.122877,
+"lat": 52.072562,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1296
+},
+{
+"name": "NL01_2",
+"source": "NL",
+"lon": 4.87327,
+"lat": 52.367045,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1562
+},
+{
+"name": "NL19_2",
+"source": "NL",
+"lon": 5.429843,
+"lat": 52.162243,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1406
+},
+{
+"name": "CH07_0",
+"source": "CH",
+"lon": 9.400882,
+"lat": 47.415464,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2360
+},
+{
+"name": "CH08_2",
+"source": "CH",
+"lon": 8.94912,
+"lat": 46.004784,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2419
+},
+{
+"name": "DE09_0",
+"source": "DE",
+"lon": 7.651079,
+"lat": 51.965359,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1437
+},
+{
+"name": "DE17_0",
+"source": "DE",
+"lon": 6.802743,
+"lat": 51.46016,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1333
+},
+{
+"name": "DE11_1",
+"source": "DE",
+"lon": 6.454071,
+"lat": 51.163417,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1256
+},
+{
+"name": "CZ05_1",
+"source": "CZ",
+"lon": 17.229376,
+"lat": 49.593919,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1529
+},
+{
+"name": "CH02_2",
+"source": "CH",
+"lon": 7.600378,
+"lat": 47.558693,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2537
+},
+{
+"name": "DE00_2",
+"source": "DE",
+"lon": 6.974875,
+"lat": 50.954064,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 317
+},
+{
+"name": "NL17_1",
+"source": "NL",
+"lon": 4.38303,
+"lat": 52.065648,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1197
+},
+{
+"name": "DE12_1",
+"source": "DE",
+"lon": 7.11266,
+"lat": 51.516308,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1268
+},
+{
+"name": "NL06_1",
+"source": "NL",
+"lon": 5.0771,
+"lat": 51.539873,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1397
+},
+{
+"name": "CH08_0",
+"source": "CH",
+"lon": 8.957391,
+"lat": 46.006272,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2250
+},
+{
+"name": "CH01_0",
+"source": "CH",
+"lon": 6.132084,
+"lat": 46.19971,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2207
+},
+{
+"name": "CZ04_2",
+"source": "CZ",
+"lon": 15.026939,
+"lat": 50.767634,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1382
+},
+{
+"name": "NL07_2",
+"source": "NL",
+"lon": 5.251811,
+"lat": 52.347245,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1352
+},
+{
+"name": "CH05_2",
+"source": "CH",
+"lon": 8.750625,
+"lat": 47.496103,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2216
+},
+{
+"name": "NL02_2",
+"source": "NL",
+"lon": 4.508087,
+"lat": 51.922365,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1502
+},
+{
+"name": "DE18_2",
+"source": "DE",
+"lon": 7.511741,
+"lat": 51.403689,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1288
+},
+{
+"name": "CH02_0",
+"source": "CH",
+"lon": 7.575529,
+"lat": 47.573842,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2366
+},
+{
+"name": "DE08_1",
+"source": "DE",
+"lon": 7.08177,
+"lat": 50.744731,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1181
+},
+{
+"name": "CH00_0",
+"source": "CH",
+"lon": 8.536164,
+"lat": 47.361346,
+"gsd": 0.1,
+"license": "swisstopo, open government data",
+"kb": 2206
+},
+{
+"name": "DE07_2",
+"source": "DE",
+"lon": 8.513955,
+"lat": 52.041098,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1422
+},
+{
+"name": "DE15_0",
+"source": "DE",
+"lon": 7.056033,
+"lat": 50.943032,
+"gsd": 0.1,
+"license": "Geobasis NRW, dl-de/zero-2-0",
+"kb": 1250
+},
+{
+"name": "CZ02_2",
+"source": "CZ",
+"lon": 18.268842,
+"lat": 49.839702,
+"gsd": 0.1,
+"license": "CUZK, CC BY 4.0",
+"kb": 1541
+},
+{
+"name": "NL12_2",
+"source": "NL",
+"lon": 5.710479,
+"lat": 50.839373,
+"gsd": 0.1,
+"license": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+"kb": 1146
+}
+]

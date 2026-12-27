@@ -1,0 +1,314 @@
+{
+  "title": "NVIDIA L4 during training in Google Colab",
+  "series": "full-a6feda3e0b07",
+  "protocol_id": "a6feda3e0b0782a0a57531a2f5fa69ec5f2a5148c4dfc180f32462af964391e3",
+  "environment": {
+    "python": "3.13.18",
+    "system": "Linux",
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "cudnn": 92400,
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "ultralytics": "8.4.226",
+    "numpy": "2.4.6",
+    "opencv": "4.14.0"
+  },
+  "paired_runs": {
+    "source": "runs/<run_id>/record.json, epochs.json and results.csv in the Colab series. Durations and PyTorch peaks refer to each run. train_seconds starts before fold preparation and ends when train() returns.",
+    "seed": 0,
+    "held_out": "C",
+    "training_clips": [
+      "A",
+      "B",
+      "D"
+    ],
+    "tiles": 480,
+    "arch": "wide",
+    "batch": 12,
+    "imgsz": 640,
+    "amp": false,
+    "kd": {
+      "weight": 5,
+      "scale": 2,
+      "chunk": 4,
+      "half": true,
+      "teacher_sha256": "9fdd44a31c504547ffb81d2c6d9e6dac3493c8eaa8b0398d3f43bae6c7003e92"
+    },
+    "identical_initial_weights": true,
+    "identical_batch_fingerprints": true,
+    "runs": [
+      {
+        "run_id": "control_noC_s0",
+        "record_sha256": "af798524ea61b239093c61177bb388e7ed2d4cd2d64e5f8c79ebcf73a81cc5cc",
+        "epochs_sha256": "74cdfad3488895aaf49877e75570e156fed64e9ca6aac546d1982993e9d1ae56",
+        "results_csv_sha256": "e62477b714bce185d9e073588df52106dfc022c83b6ee9e54290bc46fd2cce53",
+        "finished_utc": "2026-12-26T22:53:43.000Z",
+        "estimated_run_start_utc": "2026-12-26T22:49:01.600Z",
+        "train_seconds": 280.8,
+        "total_seconds": 281.4,
+        "epochs": 40,
+        "median_epoch_seconds": 6.605,
+        "peak_allocated_gib": 4.55,
+        "peak_reserved_gib": 6.06,
+        "parameters": 474131,
+        "recoveries": 0,
+        "teacher_unchanged": null
+      },
+      {
+        "run_id": "kd_noC_s0",
+        "record_sha256": "52ac26567162eafd4e51979db7467e835bb8b979e057d35d0a8c30b165babc29",
+        "epochs_sha256": "5f14c276ca77c03736adecd99e1b56ddef3738adbf5536804c41f0b4ddcbb5e6",
+        "results_csv_sha256": "37db7637eae0eb2df6d6134c6dfb8fc2906adf131244028c1f8926b47d4c5967",
+        "finished_utc": "2026-12-26T23:15:59.000Z",
+        "estimated_run_start_utc": "2026-12-26T22:53:47.700Z",
+        "train_seconds": 1328.4,
+        "total_seconds": 1331.3,
+        "epochs": 40,
+        "median_epoch_seconds": 32.71,
+        "peak_allocated_gib": 6.68,
+        "peak_reserved_gib": 8.39,
+        "parameters": 474131,
+        "recoveries": 0,
+        "teacher_unchanged": true
+      }
+    ],
+    "kd_to_control_train_seconds_ratio": 4.731
+  },
+  "nsight_systems": {
+    "report_stem": "gpu_profile_1798326739",
+    "source": "User-provided Colab terminal output. Rounded averages and maxima only. No trace or SQLite database attached.",
+    "device": 0,
+    "device_name": "Ada AD104 | NVIDIA L4",
+    "metric_set": "General Metrics for NVIDIA AD10x",
+    "duration_s": 30,
+    "frequency_hz": 1000,
+    "report_name_time_utc": "2026-12-26T23:12:19.000Z",
+    "inferred_run_id": "kd_noC_s0",
+    "attribution": "Time inferred from the Unix timestamp in the report name and the recorded finish time minus total_seconds. Device-wide counters, no process, kernel or epoch attribution. No control GPU trace.",
+    "command": "nsys profile --trace=none --sample=none --cpuctxsw=none --gpu-metrics-devices=0 --gpu-metrics-frequency=1000 --export=sqlite -o \"$REPORT\" sleep 30",
+    "aggregation_sql": "SELECT metricName, AVG(value), MAX(value) FROM GPU_METRICS JOIN TARGET_INFO_GPU_METRICS USING (metricId) GROUP BY metricName ORDER BY metricName",
+    "notes": "Metric names and values are reproduced as printed. Clock magnitudes are inconsistent with their MHz labels, so they are excluded from the interpretation. DRAM read and write peaks need not coincide. No bottleneck or speedup is inferred.",
+    "metrics": {
+      "Async Compute in Flight [Throughput %]": {
+        "avg": 97.65,
+        "max": 100
+      },
+      "Async Copy Engine Active 0 [Cycles Active]": {
+        "avg": 1960.14,
+        "max": 1563327
+      },
+      "Async Copy Engine Active 0 [Throughput %]": {
+        "avg": 0.14,
+        "max": 100
+      },
+      "Async Copy Engine Active 1 [Cycles Active]": {
+        "avg": 145.51,
+        "max": 155324
+      },
+      "Async Copy Engine Active 1 [Throughput %]": {
+        "avg": 0.01,
+        "max": 9
+      },
+      "Async Copy Engine Active 2 [Cycles Active]": {
+        "avg": 0,
+        "max": 0
+      },
+      "Async Copy Engine Active 2 [Throughput %]": {
+        "avg": 0,
+        "max": 0
+      },
+      "Compute Warps in Flight [Avg Warps per Cycle]": {
+        "avg": 48.23,
+        "max": 94
+      },
+      "Compute Warps in Flight [Avg]": {
+        "avg": 54248922.06,
+        "max": 189392618
+      },
+      "Compute Warps in Flight [Throughput %]": {
+        "avg": 50.23,
+        "max": 98
+      },
+      "DRAM Read Bandwidth [Throughput %]": {
+        "avg": 34.48,
+        "max": 98
+      },
+      "DRAM Write Bandwidth [Throughput %]": {
+        "avg": 32.47,
+        "max": 98
+      },
+      "GPC Clock Frequency [MHz]": {
+        "avg": 1117762144.53,
+        "max": 2024998000
+      },
+      "GR Active [Cycles Active]": {
+        "avg": 1126852.31,
+        "max": 1709998
+      },
+      "GR Active [Throughput %]": {
+        "avg": 97.91,
+        "max": 100
+      },
+      "PCIe RX Throughput [Throughput %]": {
+        "avg": 1.11,
+        "max": 88
+      },
+      "PCIe Read Requests to BAR1 [Requests]": {
+        "avg": 0,
+        "max": 0
+      },
+      "PCIe TX Throughput [Throughput %]": {
+        "avg": 1.01,
+        "max": 10
+      },
+      "PCIe Write Requests to BAR1 [Requests]": {
+        "avg": 10.56,
+        "max": 268
+      },
+      "Pixel Warps in Flight [Avg Warps per Cycle]": {
+        "avg": 0,
+        "max": 0
+      },
+      "Pixel Warps in Flight [Avg]": {
+        "avg": 0,
+        "max": 0
+      },
+      "Pixel Warps in Flight [Throughput %]": {
+        "avg": 0,
+        "max": 0
+      },
+      "SM Issue [Throughput %]": {
+        "avg": 19.93,
+        "max": 72
+      },
+      "SMs Active [Throughput %]": {
+        "avg": 92,
+        "max": 100
+      },
+      "SYS Clock Frequency [MHz]": {
+        "avg": 1157772554,
+        "max": 1710031000
+      },
+      "Sync Compute in Flight [Throughput %]": {
+        "avg": 0,
+        "max": 0
+      },
+      "Sync Copy Engine Active [Cycles Active]": {
+        "avg": 0,
+        "max": 0
+      },
+      "Sync Copy Engine Active [Throughput %]": {
+        "avg": 0,
+        "max": 0
+      },
+      "Tensor Active [Throughput %]": {
+        "avg": 21.13,
+        "max": 97
+      },
+      "Unallocated Warps in Active SMs [Avg Warps per Cycle]": {
+        "avg": 40.11,
+        "max": 88
+      },
+      "Unallocated Warps in Active SMs [Avg]": {
+        "avg": 43506674.18,
+        "max": 150094655
+      },
+      "Unallocated Warps in Active SMs [Throughput %]": {
+        "avg": 41.79,
+        "max": 92
+      },
+      "Vertex/Tess/Geometry Warps in Flight [Avg Warps per Cycle]": {
+        "avg": 0,
+        "max": 0
+      },
+      "Vertex/Tess/Geometry Warps in Flight [Avg]": {
+        "avg": 0,
+        "max": 0
+      },
+      "Vertex/Tess/Geometry Warps in Flight [Throughput %]": {
+        "avg": 0,
+        "max": 0
+      }
+    },
+    "report_name_command": "REPORT=\"/content/gpu_profile_$(date +%s)\""
+  },
+  "nvidia_smi": {
+    "source": "Separate screenshot of seven successive readings. No timestamps or run ID. Not synchronized to the Nsight capture.",
+    "interval_s": 1,
+    "columns": [
+      "gpu_util_pct",
+      "memory_util_pct",
+      "memory_used_mib",
+      "memory_total_mib",
+      "power_draw_w",
+      "power_limit_w"
+    ],
+    "rows": [
+      [
+        100,
+        92,
+        8862,
+        23034,
+        68.39,
+        72
+      ],
+      [
+        100,
+        100,
+        8862,
+        23034,
+        70.3,
+        72
+      ],
+      [
+        94,
+        98,
+        8862,
+        23034,
+        72.43,
+        72
+      ],
+      [
+        100,
+        92,
+        8862,
+        23034,
+        74.25,
+        72
+      ],
+      [
+        100,
+        93,
+        8862,
+        23034,
+        72.54,
+        72
+      ],
+      [
+        100,
+        100,
+        8862,
+        23034,
+        73.36,
+        72
+      ],
+      [
+        91,
+        86,
+        8862,
+        23034,
+        71.71,
+        72
+      ]
+    ],
+    "mean": [
+      97.86,
+      94.43,
+      8862,
+      23034,
+      71.85,
+      72
+    ]
+  }
+}

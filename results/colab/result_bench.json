@@ -1,0 +1,187 @@
+{
+ "gpu": "NVIDIA L4",
+ "cpus": 12,
+ "torch": "2.14.1+cu130",
+ "rows": [
+  {
+   "arch": "ctx",
+   "batch": 12,
+   "batch_used": 12,
+   "amp": false,
+   "amp_used": false,
+   "cache": false,
+   "params": 443719,
+   "epoch_s": [
+    8.43,
+    4.69,
+    4.68,
+    4.71
+   ],
+   "steady_s": 4.69,
+   "peak_gb": 5.98,
+   "error": null
+  },
+  {
+   "arch": "ctx",
+   "batch": 12,
+   "batch_used": 12,
+   "amp": false,
+   "amp_used": false,
+   "cache": "ram",
+   "params": 443719,
+   "epoch_s": [
+    5.27,
+    4.68,
+    4.68,
+    4.69
+   ],
+   "steady_s": 4.68,
+   "peak_gb": 5.93,
+   "error": null
+  },
+  {
+   "arch": "ctx",
+   "batch": 12,
+   "batch_used": 12,
+   "amp": true,
+   "amp_used": true,
+   "cache": "ram",
+   "params": 443719,
+   "epoch_s": [
+    6.71,
+    2.81,
+    2.8,
+    2.79
+   ],
+   "steady_s": 2.8,
+   "peak_gb": 3.33,
+   "error": null
+  },
+  {
+   "arch": "ctx",
+   "batch": 32,
+   "batch_used": 32,
+   "amp": false,
+   "amp_used": false,
+   "cache": "ram",
+   "params": 443719,
+   "epoch_s": [
+    7.01,
+    5.08,
+    5.08,
+    5.09
+   ],
+   "steady_s": 5.08,
+   "peak_gb": 12.52,
+   "error": null
+  },
+  {
+   "arch": "ctx",
+   "batch": 32,
+   "batch_used": 32,
+   "amp": true,
+   "amp_used": true,
+   "cache": "ram",
+   "params": 443719,
+   "epoch_s": [
+    5.13,
+    2.67,
+    2.66,
+    2.7
+   ],
+   "steady_s": 2.67,
+   "peak_gb": 8.85,
+   "error": null
+  },
+  {
+   "arch": "ctx",
+   "batch": 64,
+   "batch_used": 64,
+   "amp": true,
+   "amp_used": true,
+   "cache": "ram",
+   "params": 443719,
+   "epoch_s": [
+    4.82,
+    2.83,
+    2.85,
+    2.87
+   ],
+   "steady_s": 2.85,
+   "peak_gb": 14.54,
+   "error": null
+  },
+  {
+   "arch": "tiny",
+   "batch": 12,
+   "batch_used": 12,
+   "amp": false,
+   "amp_used": false,
+   "cache": "ram",
+   "params": 429111,
+   "epoch_s": [
+    4.18,
+    3.29,
+    3.3,
+    3.27
+   ],
+   "steady_s": 3.29,
+   "peak_gb": 4.41,
+   "error": null
+  },
+  {
+   "arch": "ctx_p5",
+   "batch": 12,
+   "batch_used": 12,
+   "amp": false,
+   "amp_used": false,
+   "cache": "ram",
+   "params": 413808,
+   "epoch_s": [
+    5.53,
+    4.61,
+    4.59,
+    4.62
+   ],
+   "steady_s": 4.61,
+   "peak_gb": 5.38,
+   "error": null
+  },
+  {
+   "arch": "wide",
+   "batch": 12,
+   "batch_used": 12,
+   "amp": false,
+   "amp_used": false,
+   "cache": "ram",
+   "params": 474131,
+   "epoch_s": [
+    5.85,
+    5.01,
+    4.98,
+    5.0
+   ],
+   "steady_s": 5.0,
+   "peak_gb": 6.08,
+   "error": null
+  },
+  {
+   "arch": "p2p3",
+   "batch": 12,
+   "batch_used": 12,
+   "amp": false,
+   "amp_used": false,
+   "cache": "ram",
+   "params": 437390,
+   "epoch_s": [
+    5.81,
+    5.02,
+    5.01,
+    5.0
+   ],
+   "steady_s": 5.01,
+   "peak_gb": 6.13,
+   "error": null
+  }
+ ]
+}

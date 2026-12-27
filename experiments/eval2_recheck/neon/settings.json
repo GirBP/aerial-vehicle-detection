@@ -1,0 +1,14 @@
+{
+ "permissions": {
+  "deny": [
+   "command(*)",
+   "write_file(*)",
+   "read_url(*)",
+   "execute_url(*)",
+   "mcp(*)",
+   "read_file(<project folder>)",
+   "read_file(scratch/ev2)"
+  ]
+ },
+ "useG1Credits": false
+}

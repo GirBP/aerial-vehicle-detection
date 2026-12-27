@@ -1,0 +1,1 @@
+{"model": "claude-haiku-5-5", "votes_per_box": 3, "long_side": 3840, "candidates": [{"b": [928.0, 2218.0, 1118.0, 2616.0], "votes": ["car", "car", "car"], "decision": "label"}], "search": {"usage": {"calls": 22, "input_tokens": 91031, "output_tokens": 1078}, "cost_usd": 0.00964}, "check": {"usage": {"calls": 3, "input_tokens": 3060, "output_tokens": 33}, "cost_usd": 0.00032}}

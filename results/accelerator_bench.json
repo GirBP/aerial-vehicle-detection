@@ -1,0 +1,191 @@
+{
+  "benchmark": "ResNet-50 forward 3x4, ResNet-18 forward and backward, no optimizer step",
+  "date": "2026-12-26",
+  "seed": 0,
+  "runs_per_mode": 1,
+  "student": {
+    "model": "resnet18",
+    "dtype": "float32",
+    "shape": [
+      12,
+      3,
+      224,
+      224
+    ]
+  },
+  "teacher": {
+    "model": "resnet50",
+    "passes": 3,
+    "shape": [
+      4,
+      3,
+      448,
+      448
+    ]
+  },
+  "colab_source": "Single output line per accelerator, transcribed from screenshots. Times and throughput rounded independently. No raw steps or Colab software versions recorded.",
+  "colab": [
+    {
+      "gpu": "NVIDIA L4",
+      "teacher": "float16",
+      "median_ms": 42.3,
+      "images_per_s": 283.8,
+      "steps": 30,
+      "warmup": 5
+    },
+    {
+      "gpu": "Tesla T4",
+      "teacher": "float16",
+      "median_ms": 104.9,
+      "images_per_s": 114.4,
+      "steps": 30,
+      "warmup": 5
+    }
+  ],
+  "unavailable": [
+    "G4",
+    "A100"
+  ],
+  "mac": {
+    "hardware": "Apple M2 (16 GiB, 8 CPU cores)",
+    "macOS": "27.3.1",
+    "python": "3.12.14",
+    "cpu": {
+      "teacher": "float32",
+      "source": "Rounded terminal output from the original CUDA/CPU script using the CPU branch",
+      "median_ms": 2324.6,
+      "images_per_s": 5.2,
+      "steps": 3,
+      "warmup": 1
+    },
+    "mps_warmup": 5,
+    "mps_runs": [
+      {
+        "mode": "mps",
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "threads": 4,
+        "teacher": "torch.float16",
+        "student": "torch.float32",
+        "median_ms": 435.512750500493,
+        "images_per_s": 27.553728303498698,
+        "steps_ms": [
+          442.48,
+          432.41,
+          412.85,
+          425.95,
+          445.44,
+          455.22,
+          427.18,
+          434.69,
+          433.85,
+          437.82,
+          439.37,
+          449.41,
+          452.48,
+          448.14,
+          417.84,
+          409.85,
+          427.15,
+          430.81,
+          438.72,
+          428.52,
+          445.24,
+          450.48,
+          409.41,
+          434.73,
+          447.57,
+          440.77,
+          418.82,
+          430.14,
+          436.3,
+          563.26
+        ]
+      },
+      {
+        "mode": "mps-cl",
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "threads": 4,
+        "teacher": "torch.float16",
+        "student": "torch.float32",
+        "median_ms": 478.14016649863333,
+        "images_per_s": 25.097243111522403,
+        "steps_ms": [
+          469.49,
+          459.47,
+          507.76,
+          476.42,
+          474.79,
+          480.7,
+          470.81,
+          476.39,
+          498.71,
+          473.28,
+          485.77,
+          482.42,
+          471.86,
+          474.32,
+          478.34,
+          483.26,
+          477.94,
+          492.4,
+          500.61,
+          477.45,
+          469.78,
+          488.17,
+          474.99,
+          504.72,
+          484.15,
+          462.89,
+          468.32,
+          485.14,
+          483.42,
+          500.38
+        ]
+      },
+      {
+        "mode": "mps32",
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "threads": 4,
+        "teacher": "torch.float32",
+        "student": "torch.float32",
+        "median_ms": 540.809583500959,
+        "images_per_s": 22.18895590258844,
+        "steps_ms": [
+          541.19,
+          551.23,
+          557.32,
+          528.94,
+          548.47,
+          555.12,
+          566.22,
+          592.47,
+          561.86,
+          539.85,
+          541.51,
+          538.34,
+          509.01,
+          542.93,
+          538.2,
+          520.82,
+          524.99,
+          560.69,
+          537.82,
+          537.38,
+          556.43,
+          586.36,
+          540.43,
+          539.37,
+          532.51,
+          552.19,
+          572.13,
+          538.25,
+          523.28,
+          517.02
+        ]
+      }
+    ]
+  }
+}

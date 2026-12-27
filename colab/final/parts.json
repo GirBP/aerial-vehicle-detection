@@ -1,0 +1,36 @@
+{
+  "abcd.zip": {
+    "sha256": "793bc4b7a30645d259c8c34bfbc7cfe1d47b8ac1754be69d672b3483dc734873",
+    "parts": {
+      "abcd.zip.001": "e1acc3d00eb7dedaef4027ff1c7f9636497c9fadf60c3cf3c8bae2fb643b299f",
+      "abcd.zip.002": "d07c2724a0d3b85cfb5c188017e985db60542c3d8f55b08b743250d65262bdcc",
+      "abcd.zip.003": "66f5be6ff7f89de16520dcd4828f58e0e206d0224eb49f6b5e0c78bb2c648083"
+    }
+  },
+  "teachers-m.pt": {
+    "sha256": "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7",
+    "parts": {
+      "teachers-m.pt.001": "8b5a971aac3153777495c8500af5dd2819bec89757fd58bc16ff4d73a8b3270a",
+      "teachers-m.pt.002": "b95124f818c8b92e3f76a4d25ca6497f4d20529c6a8d0de45483b0f02b9d21ed"
+    }
+  },
+  "teachers-x.pt": {
+    "sha256": "9fdd44a31c504547ffb81d2c6d9e6dac3493c8eaa8b0398d3f43bae6c7003e92",
+    "parts": {
+      "teachers-x.pt.001": "1aa02ef8f50045d445a64fddc1fad57def8ef3327e9f82e85fb8c3f89dc17ad9",
+      "teachers-x.pt.002": "904725e75ea1c7de00cca9b076c409b960c98bf83f0b052803525cf1448e5a2c",
+      "teachers-x.pt.003": "6151aea40247d11b84cfc27e97020bc234ef1b121817aaa439a1a2ea22bbc2d3"
+    }
+  },
+  "reference.zip": {
+    "sha256": "42f4945c44ecea7271762073bb3dcc8ef7a91a2dbed34613612e3dffd46fa712",
+    "parts": {
+      "reference.zip.001": "0bac351f854516703f6a3b7e3144a94fa5cd708043df56ca63d1a44a29d5c6dd",
+      "reference.zip.002": "be406da1219068f4e15ec2fa3840a861090afd8299b93b9a36b54dfae7577cf0",
+      "reference.zip.003": "a70e7d1f114948f7c2ea455142a852da8a54388571b7915d6611c02d382192eb",
+      "reference.zip.004": "d4f2b67f863da08b2b0a180c93566b54cf79b2308de9fa6e6a225cd22f0ad259",
+      "reference.zip.005": "db488203decfa5468670a5503dba0503d2aacd9d2980be779461bc29812185a5",
+      "reference.zip.006": "31d98ba57fe5f523df33d0c3f132fd326cc8689a768781bb09c797e0bb3c2978"
+    }
+  }
+}

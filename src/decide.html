@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><title>Спірні машини</title>
+<style>
+  body { font: 15px/1.45 system-ui, sans-serif; margin: 0; background: #16181c; color: #e6e6e6; }
+  header { position: sticky; top: 0; z-index: 2; background: #1e2127; padding: 10px 18px; border-bottom: 1px solid #333; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  header a { color: #8ab4ff; } #save { color: #9c9; } kbd { background: #333842; border-radius: 4px; padding: 1px 6px; }
+  #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(620px, 1fr)); gap: 14px; padding: 16px 18px 60vh; }
+  .card { background: #23262d; border-radius: 8px; padding: 10px; border: 2px solid transparent; }
+  .card.cur { border-color: #ffd84d; } .card.yes { background: #1f3327; } .card.no { background: #38252a; }
+  .card img { width: 100%; display: block; border-radius: 4px; }
+  .meta { margin: 8px 0; color: #b4b8c0; } .meta b { color: #fff; }
+  button { font: inherit; padding: 7px 18px; border-radius: 6px; border: 1px solid #555; background: #2d3139; color: #ddd; cursor: pointer; margin-right: 8px; }
+  .yes .b-yes { background: #2f8f50; color: #fff; } .no .b-no { background: #a84452; color: #fff; }
+</style></head><body>
+<header><b>Спірні машини</b><span id="count"></span><span id="save"></span>
+  <span><kbd>1</kbd> машина &nbsp; <kbd>2</kbd> не машина &nbsp; <kbd>↑</kbd> <kbd>↓</kbd> сусідня &nbsp; <kbd>0</kbd> скасувати</span>
+  <a href="/?scope=eval">До редактора</a></header>
+<div id="grid"></div>
+<script>
+"use strict";
+const CLIP = location.pathname.split("/")[2], API = "/api/decide/" + CLIP;
+let items = [], dec = {}, cur = 0;
+const $ = id => document.getElementById(id);
+history.scrollRestoration = "manual";
+function seen() { const r = $("c" + items[cur].n).getBoundingClientRect(), y = (r.top + r.bottom) / 2; return y > 0 && y < innerHeight; }  // the keys answer only a card on the screen
+function paint() {
+  items.forEach((it, i) => { const c = $("c" + it.n), d = dec[it.n]; c.className = "card" + (d ? " " + d : "") + (i === cur ? " cur" : ""); });
+  $("count").textContent = `Вирішено ${items.filter(it => dec[it.n]).length} з ${items.length}`;
+}
+function go(i, behavior = "smooth") { cur = Math.max(0, Math.min(items.length - 1, i)); paint(); $("c" + items[cur].n).scrollIntoView({ block: "center", behavior }); }
+async function answer(i, v) {
+  const n = items[i].n, old = dec[n];
+  if (v) dec[n] = v; else delete dec[n];
+  paint();
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ [n]: v }) });
+    if (!r.ok) throw new Error(r.status);
+    $("save").textContent = "Збережено";
+  } catch (e) { if (old) dec[n] = old; else delete dec[n]; paint(); $("save").textContent = "НЕ ЗБЕРЕЖЕНО: сервер не відповідає"; }
+}
+window.addEventListener("keydown", async ev => {
+  if (ev.metaKey || ev.ctrlKey || ev.altKey || !items.length) return;
+  const v = { Digit1: "yes", Digit2: "no", Numpad1: "yes", Numpad2: "no" }[ev.code];
+  if (v && !seen()) { ev.preventDefault(); go(cur); }
+  else if (v) { ev.preventDefault(); const i = cur; go(cur + 1); await answer(i, v); }
+  else if (ev.code === "Digit0") { if (seen()) answer(cur, null); else go(cur); }
+  else if (ev.code === "ArrowDown" || ev.code === "ArrowRight") { ev.preventDefault(); go(cur + 1); }
+  else if (ev.code === "ArrowUp" || ev.code === "ArrowLeft") { ev.preventDefault(); go(cur - 1); }
+});
+(async () => {
+  const r = await (await fetch(API)).json(); items = r.items; dec = r.decisions;
+  items.forEach((it, i) => {
+    const c = document.createElement("div"); c.id = "c" + it.n;
+    const img = Object.assign(new Image(), { src: `/decide/${CLIP}/${it.n}.jpg` }), m = document.createElement("div"); m.className = "meta";
+    const f = [...new Set(it.boxes.map(x => +x[0].slice(0, 5)))], b = document.createElement("b"); b.textContent = `№${it.n}. ${it.note}.`;
+    m.append(b, ` Кадрів: ${f.length} (${f[0]}${f.length > 1 ? "–" + f[f.length - 1] : ""}).` + (it.advice === "no" ? " Рамка тут була, раджу її вилучити." : ""));
+    c.append(img, m);
+    for (const [v, t] of [["yes", "Машина"], ["no", "Не машина"]]) { const q = document.createElement("button"); q.className = "b-" + v; q.textContent = t; q.onclick = () => { cur = i; answer(i, dec[it.n] === v ? null : v); q.blur(); }; c.append(q); }
+    c.addEventListener("mousedown", () => { cur = i; paint(); });
+    $("grid").append(c);
+  });
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));  // without their sizes the page would scroll to a wrong card
+  if (items.length) go(Math.max(0, items.findIndex(it => !dec[it.n])), "auto");
+})();
+</script></body></html>

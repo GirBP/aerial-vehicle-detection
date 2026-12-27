@@ -1,0 +1,4 @@
+{
+  "eval": {"pexels": 32179597, "first": 1, "last": 31, "why": "whole clip, one frame per second, empty frames included"},
+  "eval2": {"pexels": 31108973, "first": 1, "last": 28, "why": "whole clip, one frame per second; added because eval has no vehicles at 200-400 m"}
+}

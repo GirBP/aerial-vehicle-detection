@@ -1,0 +1,1 @@
+{"clusters": [{"b": [961.3, 2277.5, 1146.8, 2679.8], "conf": {"owlv2-base": 0.51}, "haiku": true, "votes": ["car", "car", "car"]}, {"b": [1423.0, 116.0, 1434.5, 163.0], "conf": {}, "haiku": true, "votes": ["motorcycle", "motorcycle", "motorcycle"]}], "check_cost_usd": 0.0, "check_calls": 0}

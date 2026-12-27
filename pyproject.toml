@@ -1,0 +1,19 @@
+# Project tooling. Dependencies are pinned in requirements.txt; the code is run from src/, not installed.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 170
+# experiment.py, report.py and colab/final ran the final measurement in Colab; decision.json holds their hashes, so they stay byte for byte as they ran
+# experiments/ holds one-off scripts kept as they ran
+extend-exclude = ["*.ipynb", "results", "experiment.py", "report.py", "colab/final", "experiments"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = [
+    "E731", # short local lambdas
+    "E741", # l, r, t, b are box sides
+    "B905", # zip() without strict=
+]

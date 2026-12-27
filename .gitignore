@@ -1,0 +1,30 @@
+.venv/
+data/videos/
+data/frames/
+data/yolo/
+runs/
+*.pt
+!weights/*.pt
+__pycache__/
+.DS_Store
+.env
+data/external_tiles/
+data/frames_nb/
+Редактор рамок.app/
+data/review/server.log
+
+# Завантажувані ваги (TorchScript) та архіви для Colab: понад 90 МБ кожен
+*.ts
+colab/*.zip
+# Набори фрагментів створюють build_dataset.py і build_dataset_auto.py
+data/yolo_*/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+# Завантажується командою з README.md
+weights/mobile_sam.pt
+# Резервні копії редактора: історію змін зберігає data/review/history
+data/review/backup/
+CLAUDE.md
+# Копія матеріалів здачі, її створює build_submission.py
+dist/

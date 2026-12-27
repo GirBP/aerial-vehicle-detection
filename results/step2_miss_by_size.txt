@@ -1,0 +1,66 @@
+Які машини модель пропускає на відкладеному відео (крок 10 у docs/experiments.md), 21.12.
+Дані: results/colab/step2_results/predictions, усі 24 навчання; поріг упевненості 0,06.
+Розміри — довша сторона рамки в пікселях, коли довша сторона кадру 1920. Кількість машин підсумовано за трьома seed (кожна машина тричі).
+«Рамок на порожньому фоні» — частка рамок моделі, що не перекриваються з жодною машиною навіть на 10 % (IoU < 0,1).
+
+Результат:
+held-out A e40: gt median L 15px, pred median L 34px, preds 348, preds not touching any car 73%
+   cars per size <12:207 12-20:438 20-30:69 30-45:9 45-70:21 70-110:0 >110:0
+   recall IoU>=.5  0.02 0.09 0.12 0.00 0.00 nan nan
+   recall IoU>=.1  0.03 0.15 0.25 0.11 0.00 nan nan
+held-out A e100: gt median L 15px, pred median L 25px, preds 402, preds not touching any car 65%
+   cars per size <12:207 12-20:438 20-30:69 30-45:9 45-70:21 70-110:0 >110:0
+   recall IoU>=.5  0.14 0.15 0.19 0.00 0.05 nan nan
+   recall IoU>=.1  0.19 0.17 0.23 0.00 0.05 nan nan
+held-out B e40: gt median L 18px, pred median L 41px, preds 403, preds not touching any car 82%
+   cars per size <12:75 12-20:54 20-30:30 30-45:45 45-70:12 70-110:9 >110:0
+   recall IoU>=.5  0.07 0.48 0.03 0.16 0.33 0.11 nan
+   recall IoU>=.1  0.11 0.50 0.07 0.16 0.50 0.89 nan
+held-out B e100: gt median L 18px, pred median L 45px, preds 318, preds not touching any car 84%
+   cars per size <12:75 12-20:54 20-30:30 30-45:45 45-70:12 70-110:9 >110:0
+   recall IoU>=.5  0.07 0.52 0.00 0.13 0.25 0.00 nan
+   recall IoU>=.1  0.07 0.54 0.07 0.13 0.33 0.44 nan
+held-out C e40: gt median L 41px, pred median L 44px, preds 125, preds not touching any car 19%
+   cars per size <12:3 12-20:48 20-30:120 30-45:39 45-70:87 70-110:48 >110:63
+   recall IoU>=.5  0.00 0.00 0.07 0.05 0.21 0.12 0.02
+   recall IoU>=.1  0.00 0.02 0.09 0.08 0.28 0.42 0.33
+held-out C e100: gt median L 41px, pred median L 47px, preds 110, preds not touching any car 16%
+   cars per size <12:3 12-20:48 20-30:120 30-45:39 45-70:87 70-110:48 >110:63
+   recall IoU>=.5  0.00 0.00 0.07 0.08 0.20 0.04 0.02
+   recall IoU>=.1  0.00 0.04 0.07 0.10 0.29 0.40 0.37
+held-out D e40: gt median L 60px, pred median L 17px, preds 3338, preds not touching any car 93%
+   cars per size <12:3 12-20:3 20-30:33 30-45:48 45-70:219 70-110:114 >110:57
+   recall IoU>=.5  0.00 0.33 0.09 0.21 0.15 0.14 0.02
+   recall IoU>=.1  0.00 0.33 0.21 0.40 0.26 0.26 0.30
+held-out D e100: gt median L 60px, pred median L 17px, preds 1895, preds not touching any car 92%
+   cars per size <12:3 12-20:3 20-30:33 30-45:48 45-70:219 70-110:114 >110:57
+   recall IoU>=.5  0.00 0.33 0.06 0.12 0.17 0.11 0.02
+   recall IoU>=.1  0.00 0.33 0.12 0.29 0.20 0.24 0.40
+
+Скрипт, яким пораховано (запуск із кореня проєкту):
+import json, glob, numpy as np, sys
+sys.path.insert(0,'src')
+from avd.boxes import iou_matrix
+P='results/colab/step2_results/predictions/'
+def L(b): return max(b[2]-b[0], b[3]-b[1])
+bins=[0,12,20,30,45,70,110,1e9]
+names=['<12','12-20','20-30','30-45','45-70','70-110','>110']
+for clip in 'ABCD':
+  for ep in (40,100):
+    tot=np.zeros(7); hit=np.zeros(7); hit_loose=np.zeros(7); predL=[]; gtL=[]; nfp=0; npred=0
+    for s in (0,1,2):
+      for fr in json.load(open(f'{P}no{clip}_e{ep}_s{s}.json')):
+        gt=np.array(fr['gt'],float).reshape(-1,4); pr=np.array(fr['pred'],float).reshape(-1,5)
+        pr=pr[pr[:,4]>=0.06]; npred+=len(pr)
+        predL+= [L(b) for b in pr]; gtL+=[L(b) for b in gt]
+        m=iou_matrix(gt,pr[:,:4]) if len(gt) and len(pr) else np.zeros((len(gt),len(pr)))
+        for i,b in enumerate(gt):
+          k=np.searchsorted(bins,L(b))-1; tot[k]+=1
+          if m.shape[1] and m[i].max()>=0.5: hit[k]+=1
+          if m.shape[1] and m[i].max()>=0.1: hit_loose[k]+=1
+        if m.shape[0]: nfp+= int((m.max(0)<0.1).sum()) if m.shape[1] else 0
+        else: nfp+=len(pr)
+    r=lambda h:' '.join(f'{(h[i]/tot[i] if tot[i] else float("nan")):.2f}' for i in range(7))
+    print(f'held-out {clip} e{ep}: gt median L {np.median(gtL):.0f}px, pred median L {np.median(predL) if predL else 0:.0f}px, preds {npred}, preds not touching any car {nfp/max(npred,1):.0%}')
+    print('   cars per size', ' '.join(f'{n}:{int(t)}' for n,t in zip(names,tot)))
+    print('   recall IoU>=.5 ', r(hit)); print('   recall IoU>=.1 ', r(hit_loose))

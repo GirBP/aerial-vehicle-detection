@@ -1,0 +1,15 @@
+A 1/19 boxes=23
+A 11/19 boxes=21
+A: 404 boxes on 19 frames, 23s
+B 1/31 boxes=10
+B 11/31 boxes=12
+B 21/31 boxes=12
+B 31/31 boxes=10
+B: 344 boxes on 31 frames, 164s
+C 1/17 boxes=12
+C 11/17 boxes=38
+C: 445 boxes on 17 frames, 95s
+D 1/24 boxes=23
+D 11/24 boxes=36
+D 21/24 boxes=48
+D: 889 boxes on 24 frames, 124s

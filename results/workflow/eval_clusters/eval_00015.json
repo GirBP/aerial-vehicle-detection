@@ -1,0 +1,1 @@
+{"clusters": [{"b": [948.4, 2233.0, 1135.5, 2632.0], "conf": {"yolo26x": 0.25, "owlv2-base": 0.52}, "haiku": true, "votes": ["car", "car", "car"]}], "check_cost_usd": 0.0, "check_calls": 0}

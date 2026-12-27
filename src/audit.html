@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><title>Перевірка розмітки</title>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 0; background: #16181c; color: #e6e6e6; }
+  header { position: sticky; top: 0; background: #1e2127; padding: 10px 18px; border-bottom: 1px solid #333; display: flex; gap: 18px; align-items: center; z-index: 2; }
+  header a { color: #8ab4ff; }
+  h2 { margin: 26px 18px 6px; font-size: 16px; }
+  .moto { margin: 4px 18px 10px; padding: 10px 12px; background: #23262d; border-radius: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(580px, 1fr)); gap: 12px; padding: 0 18px; }
+  .card { background: #23262d; border-radius: 6px; padding: 10px; border-left: 4px solid #555; }
+  .card.done { border-left-color: #3fa55b; }
+  .card img { width: 100%; max-width: 560px; display: block; image-rendering: auto; border-radius: 3px; }
+  .meta { margin: 6px 0 4px; color: #aaa; } .meta b { color: #fff; }
+  .opts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  button { font: inherit; padding: 5px 11px; border-radius: 5px; border: 1px solid #555; background: #2d3139; color: #ddd; cursor: pointer; }
+  button.rec { border-color: #b08a2e; } button.on { background: #2f6fd6; border-color: #2f6fd6; color: #fff; }
+  input[type=text] { flex: 1; min-width: 160px; font: inherit; padding: 5px 8px; border-radius: 5px; border: 1px solid #555; background: #1b1d22; color: #ddd; }
+  #save { color: #9c9; }
+</style></head><body>
+<header><b>Перевірка розмітки</b><span id="count"></span><span id="save"></span><a href="/">До редактора</a>
+  <span style="color:#999">Ліворуч — із рамками (жовта або червона — та, про яку мова; зелені — золотий набір), праворуч — без них. Жовта облямівка кнопки — моя порада.</span></header>
+<div id="root"></div>
+<script>
+const OPTS = { wf: [["add", "Автомобіль, додати в еталон"], ["same", "Той самий, еталон правильний"], ["replace", "Той самий, ця рамка краща"], ["moto", "Мотоцикл"], ["not", "Не транспорт"], ["unsure", "Не знаю"]], box: [["keep", "Залишити"], ["remove", "Вилучити"], ["fix", "Виправлю сам"]], missing: [["add", "Додати рамку"], ["skip", "Не додавати"], ["fix", "Розмічу сам"]] };
+const MOTO = [["remove", "Вилучити всі мотоцикли"], ["asis", "Лишити як є"], ["all", "Розмічу всі сам"], ["each", "Вирішую окремо нижче"]];
+let items = [], dec = {}, timer = null;
+const $ = (t, a = {}, ...kids) => { const e = Object.assign(document.createElement(t), a); kids.forEach(k => e.append(k)); return e; };
+async function save() {
+  try {
+    const r = await fetch("/api/audit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dec) });
+    document.getElementById("save").textContent = r.ok ? "Збережено" : "Не збережено: помилка сервера";
+  } catch (e) { document.getElementById("save").textContent = "Не збережено: сервер недоступний"; }
+}
+function changed() { clearTimeout(timer); timer = setTimeout(save, 300); render(); }
+function buttons(key, opts, rec) {
+  const d = dec[key] = dec[key] || {};
+  return $("div", { className: "opts" }, ...opts.map(([v, label]) => $("button", { textContent: label, className: (d.do === v ? "on " : "") + (rec === v ? "rec" : ""),
+    onclick: () => { d.do = d.do === v ? undefined : v; changed(); } })),
+    $("input", { type: "text", placeholder: "коментар", value: d.note || "", oninput: ev => { d.note = ev.target.value; clearTimeout(timer); timer = setTimeout(save, 600); } }));
+}
+function render() {
+  const y = scrollY, root = document.getElementById("root"); root.textContent = "";
+  let group = null, grid = null;
+  for (const it of items) {
+    if (it.group !== group) {
+      group = it.group; root.append($("h2", { textContent: group }));
+      if (group.startsWith("Мотоцикли")) root.append($("div", { className: "moto" }, $("div", { textContent: window.motoNote + " Рішення для всього запису D:" }), buttons("moto", MOTO, "remove")));
+      grid = $("div", { className: "grid" }); root.append(grid);
+    }
+    const d = dec[it.n] || {};
+    grid.append($("div", { className: "card" + (d.do ? " done" : "") }, $("img", { src: `/audit/img/${it.n}.jpg`, loading: "lazy" }),
+      $("div", { className: "meta" }, $("b", { textContent: `${it.clip}·${parseInt(it.frame)} ${it.id}` }), ` (${it.x}, ${it.y}). ${it.note}`), buttons(it.n, OPTS[it.kind], it.rec)));
+  }
+  const done = items.filter(it => (dec[it.n] || {}).do).length;
+  document.getElementById("count").textContent = `Вирішено ${done} із ${items.length}`;
+  scrollTo(0, y);
+}
+(async () => { const r = await (await fetch("/api/audit")).json(); items = r.items; dec = r.decisions; window.motoNote = r.moto_note; render(); })();
+</script></body></html>
