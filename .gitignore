@@ -1,8 +1,11 @@
 .venv/
 data/videos/
-data/frames/
+data/frames/*/*
+!data/frames/*/meta.json
 data/yolo/
-runs/
+/runs/
+results/kd/runs/*/*
+!results/kd/runs/*/*.json
 *.pt
 !weights/*.pt
 __pycache__/

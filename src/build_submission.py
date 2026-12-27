@@ -14,6 +14,7 @@ from avd.common import RESULTS, ROOT, load_json
 
 OUT = ROOT / "dist" / "submission"
 LIST = ["README.md", "CONTRIBUTING.md", "requirements.txt", "pyproject.toml", ".gitignore", ".github/workflows/ci.yml", "configs/*.yaml", "configs/control.json",
+        "index.html", ".nojekyll", "site/*", "site/frames/*.jpg", "data/frames/*/meta.json",
         "src/*.py", "src/*.html", "src/start_editor.sh", "src/avd/*.py", "tests/*.py",
         "colab/kd_colab.ipynb", "colab/kd_train.py", "colab/try_locally.py", "colab/requirements-colab.txt",
         "colab/accelerator_bench.ipynb", "results/accelerator_bench.json", "results/colab/result_bench.json",

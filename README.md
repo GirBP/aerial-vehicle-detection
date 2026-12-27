@@ -2,7 +2,9 @@
 
 **Результат.** На чотирьох відео A–D я з нуля навчив детектор `wide` із **474 131 параметром**. На `eval` він знайшов 24 з 87 машин. На `eval2` виявив 25 % машин до 200 м і 8 % на 200–400 м. Головною проблемою виявилося перенесення на нову сцену.
 
-[Запуск](docs/running.md) · [Ваги](weights/vehicle_wide.pt) · [Кадри з еталоном і прогнозами](results/final/demo/) · [Відео](results/final/demo/eval.mp4) · [Журнал 15 кроків](docs/experiments.md) · [Код дослідів](experiments/README.md) · [Докази за ТЗ](docs/evidence.md)
+[Інтерактивний звіт](https://girbp.github.io/aerial-vehicle-detection/) · [Перерахунок](docs/running.md) · [Ваги](weights/vehicle_wide.pt) · [Кадри з еталоном і прогнозами](results/final/demo/) · [Відео](results/final/demo/eval.mp4) · [Журнал](docs/experiments.md) · [Код дослідів](experiments/README.md) · [Докази за ТЗ](docs/evidence.md)
+
+**Перевірка на CPU** · `uv run --python 3.11 src/verify_results.py`
 
 ## Data
 

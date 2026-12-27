@@ -1,0 +1,62 @@
+"""Build the viewer from the same frozen frames, measured windows and scores as the report."""
+import json
+import math
+
+import numpy as np
+
+import evaluate
+from avd.common import BAND_NAMES, EVAL_CLIPS, RESULTS, ROOT, load_json, sha256
+from avd.distance import bands_of
+from avd.metrics import match
+
+SITE = ROOT / "site"
+FINAL = RESULTS / "final"
+
+
+def overlay(clip, name, frame, conf):
+    gt = np.array(frame["gt"], dtype=float).reshape(-1, 4)
+    pred = np.array(frame["pred"], dtype=float).reshape(-1, 5)
+    pred = pred[pred[:, 4] >= conf]
+    ids = match(gt, pred)
+    gb = bands_of(gt, frame["view"])
+    pb = bands_of(pred, frame["view"])
+    hits = [box[:4] for box, i in zip(pred, ids, strict=True) if i >= 0 and gb[i] is not None]
+    false = [box[:4] for box, i, b in zip(pred, ids, pb, strict=True) if i < 0 and b is not None]
+    missed = [box for i, box in enumerate(gt) if i not in ids and gb[i] is not None]
+    ref = [box for i, box in enumerate(gt) if gb[i] is not None]
+    counts = evaluate.measure({clip: [frame]}, conf)["all"]
+    for k, group in (("tp", hits), ("fp", false), ("fn", missed)):
+        if len(group) != sum(counts[b][k] for b in BAND_NAMES):
+            raise ValueError((name, k))
+    return {k: np.round(v, 2).tolist() for k, v in dict(hit=hits, fp=false, miss=missed, gt=ref).items()}
+
+
+def build():
+    d = load_json(FINAL / "decision.json")
+    frames = {}
+    for c in EVAL_CLIPS:
+        predictions = load_json(FINAL / "predictions" / f"{c}.json")["frames"]
+        frames[c] = []
+        for name in load_json(FINAL / "demo" / f"{c}_stills.json")["frames"]:
+            path = f"{c}_{name}"
+            if sha256(SITE / "frames" / path) != d["frozen"][f"data/frames/{c}/{name}"]:
+                raise ValueError(path)
+            frame = evaluate.frames_of(c, {name: predictions[name]})[0]
+            frames[c].append(dict(path=path, number=int(name[:-4]), **overlay(c, name, frame, d["conf"])))
+    rows = load_json(RESULTS / "comparisons/comparison.json")
+    for row in rows:
+        folder = FINAL if row["model"] == "kd" else RESULTS / "comparisons" / row["model"]
+        m = load_json(folder / "metrics.json")["clips"][row["clip"]]
+        t = load_json(folder / "ttfd.json")["clips"][row["clip"]]["bands"][row["band"]]
+        checks = {"ap50_both_bands": m["ap50_both_bands"], "ttfd_mean_s": t["ttfd_mean_s"], "detected": t["tracks"] - t["tracks_never_detected"]}
+        band = m[row["band"]]
+        checks.update(recall=band["detection_rate"], precision=band["precision"], fp_per_min=band["false_alarms_per_min"], gt=band["n_gt"])
+        checks.update({k: band[k] for k in ("tp", "fp", "fn")})
+        for k, v in checks.items():
+            if row[k] != v and (row[k] is None or v is None or not math.isclose(row[k], v)):
+                raise ValueError((row["model"], row["clip"], row["band"], k, row[k], v))
+    return "const evidence = " + json.dumps(dict(frames=frames, rows=rows), allow_nan=False, separators=(",", ":")) + ";\n"
+
+
+if __name__ == "__main__":
+    (SITE / "evidence.js").write_text(build(), encoding="utf-8")
